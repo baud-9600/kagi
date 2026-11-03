@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug builds only: a Vaultwarden on the local network may still speak plain HTTP.
+         Release builds keep Android's default and need HTTPS. -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>

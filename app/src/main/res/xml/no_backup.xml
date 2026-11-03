@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Nothing of this app goes into a cloud backup or a device-to-device transfer. The vault
-     file lives wherever it was put, and that file is its backup. -->
+     lives on the server, and the app keeps no copy of it on the phone. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

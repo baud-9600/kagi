@@ -17,7 +17,7 @@ class ImportTest {
     init { TestArgon2.install() }
 
     private companion object {
-        // Published test secrets: RFC 4226's, a made-up one, and KeePassXC's Steam test key.
+        // Published test secrets: RFC 4226's, a made-up one, and the published Steam test key.
         const val RFC = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" // gitleaks:allow (test vector)
         const val OLD = "KRUGS4ZANFZSAYJAONSWG4TFOQ" // gitleaks:allow (test vector)
         const val STEAM = "63BEDWCQZKTQWPESARIERL5DTTQFCJTK" // gitleaks:allow (test vector)

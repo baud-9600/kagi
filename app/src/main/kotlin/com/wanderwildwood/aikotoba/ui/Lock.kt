@@ -184,7 +184,9 @@ fun UnlockScreen(
     }
 
     LaunchedEffect(savedAccount) {
-        if (fingerprint) unlockByFingerprint() else runCatching { (if (savedAccount != null) passwordFocus else serverFocus).requestFocus() }
+        // With an account already known, the password is the only thing to type. On the very
+        // first run, no field takes the keyboard: the whole form can be read first.
+        if (fingerprint) unlockByFingerprint() else if (savedAccount != null) runCatching { passwordFocus.requestFocus() }
     }
 
     Frame(
@@ -193,38 +195,45 @@ fun UnlockScreen(
     ) {
         PagedColumn(Modifier.fillMaxWidth()) {
             item {
-                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-                    TextMMD(
-                        text = stringResource(if (savedAccount != null) R.string.login_account else R.string.login_what),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Spacer(Modifier.height(12.dp))
+                Say(
+                    stringResource(if (savedAccount != null) R.string.login_account else R.string.login_what),
+                    Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
+                )
+            }
+            item {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+                    TextMMD(text = stringResource(R.string.login_server), style = MaterialTheme.typography.labelSmall)
                     TextFieldMMD(
                         value = server,
                         onValueChange = { server = it; problem = null },
                         singleLine = true,
                         enabled = !busy,
-                        placeholder = { TextMMD(text = stringResource(R.string.login_server), style = MaterialTheme.typography.labelSmall) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next, autoCorrectEnabled = false),
                         modifier = Modifier.fillMaxWidth().focusRequester(serverFocus),
                     )
-                    Spacer(Modifier.height(8.dp))
+                }
+            }
+            item {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+                    TextMMD(text = stringResource(R.string.login_email), style = MaterialTheme.typography.labelSmall)
                     TextFieldMMD(
                         value = email,
                         onValueChange = { email = it; problem = null },
                         singleLine = true,
                         enabled = !busy,
-                        placeholder = { TextMMD(text = stringResource(R.string.login_email), style = MaterialTheme.typography.labelSmall) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next, autoCorrectEnabled = false),
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Spacer(Modifier.height(8.dp))
+                }
+            }
+            item {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+                    TextMMD(text = stringResource(R.string.unlock_password), style = MaterialTheme.typography.labelSmall)
                     TextFieldMMD(
                         value = password,
                         onValueChange = { password = it; problem = null },
                         singleLine = true,
                         enabled = !busy,
-                        placeholder = { TextMMD(text = stringResource(R.string.unlock_password), style = MaterialTheme.typography.labelSmall) },
                         visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
                         keyboardActions = KeyboardActions(onDone = { signIn() }),
@@ -236,19 +245,25 @@ fun UnlockScreen(
                         },
                         modifier = Modifier.fillMaxWidth().focusRequester(passwordFocus),
                     )
+                }
+            }
+            item {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
                     when {
-                        busy -> Say(stringResource(R.string.unlock_opening), Modifier.padding(top = 8.dp))
-                        problem != null -> Say(problem!!, Modifier.padding(top = 8.dp), bold = true)
+                        busy -> Say(stringResource(R.string.unlock_opening))
+                        problem != null -> Say(problem!!, bold = true)
                     }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(8.dp))
                     FootButton(stringResource(R.string.unlock), enabled = !busy) { signIn() }
-                    if (fingerprint) {
-                        Spacer(Modifier.height(10.dp))
+                }
+            }
+            if (fingerprint) {
+                item {
+                    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
                         FootButton(stringResource(R.string.unlock_fingerprint), enabled = !busy) { unlockByFingerprint() }
                     }
                 }
             }
-            item { Spacer(Modifier.height(16.dp)) }
             if (savedAccount != null) {
                 item {
                     PlainRow(stringResource(R.string.login_forget), onPress = {
@@ -265,6 +280,7 @@ fun UnlockScreen(
                 }
             }
             if (onGenerate != null) item { PlainRow(stringResource(R.string.gen_open), onPress = onGenerate) }
+            item { Spacer(Modifier.height(16.dp)) }
         }
     }
 }
