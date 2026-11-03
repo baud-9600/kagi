@@ -149,7 +149,13 @@ class BitwardenClient(
             val text = (if (status in 200..299) connection.inputStream else connection.errorStream)
                 ?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
             if (status !in 200..299) {
-                if (status == 400 && text.contains("TwoFactor", ignoreCase = true)) throw TwoFactor()
+                if (status == 400 && (
+                        text.contains("TwoFactor", ignoreCase = true) ||
+                            text.contains("two factor", ignoreCase = true) ||
+                            text.contains("two-step", ignoreCase = true) ||
+                            text.contains("2fa", ignoreCase = true)
+                        )
+                ) throw TwoFactor()
                 if (status == 400 && (text.contains("invalid_grant", ignoreCase = true) || text.contains("invalid username or password", ignoreCase = true))) {
                     throw WrongPassword()
                 }

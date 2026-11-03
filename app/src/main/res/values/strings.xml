@@ -26,6 +26,7 @@
     <!-- Unlocking. -->
     <string name="login_what">Sign in to your Bitwarden or Vaultwarden account.</string>
     <string name="login_account">The account last used. Type its master password.</string>
+    <string name="login_go">Sign in</string>
     <string name="login_server">Server address</string>
     <string name="login_email">Email</string>
     <string name="login_forget">Use another account</string>
@@ -92,8 +93,8 @@
     <!-- Saving. -->
     <string name="saving">Saving…</string>
     <string name="saved">Saved.</string>
-    <string name="not_saved_failed">Not saved: %1$s. The file is as it was, and the change is kept while the vault stays open.</string>
-    <string name="reload_failed">The newer file could not be opened with this vault\'s password.</string>
+    <string name="not_saved_failed">Not saved: %1$s. The vault is as it was, and the change is kept while it stays open.</string>
+    <string name="reload_failed">The server refused the login while syncing.</string>
 
     <!-- Adding codes. -->
     <string name="add_code_title">Add a code</string>
@@ -211,7 +212,7 @@
     <string name="gen_use">Use</string>
     <string name="gen_again">Another</string>
     <string name="gen_strength">About %1$s bits of randomness: %2$s.</string>
-    <string name="gen_weak">weak, guessable by a determined attacker with the file</string>
+    <string name="gen_weak">weak, guessable by a determined attacker with the vault</string>
     <string name="gen_fair">fair for a website, short for a master password</string>
     <string name="gen_strong">strong</string>
     <string name="gen_very_strong">very strong</string>

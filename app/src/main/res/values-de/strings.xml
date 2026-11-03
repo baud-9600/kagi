@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Deutsche Übersetzung von values/strings.xml.
+
+        Stil wie in den anderen Apps dieses Shops: du-Form, Schaltflächen im
+        Infinitiv („Speichern“, „Abbrechen“), deutsche Anführungszeichen („…“),
+        keine Sie-Form. Platzhalter bleiben nummeriert (%1$s, %2$d), damit die
+        Reihenfolge frei bleibt.
+    -->
+
+    <!-- Die App -->
+    <string name="app_name">Passwords</string>
+    <string name="share_label">Zu Passwords hinzufügen</string>
+
+    <!-- Von Screenreadern vorgelesen -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_close">Schließen</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_lock">Sperren</string>
+    <string name="cd_clear">Leeren</string>
+    <string name="cd_search">Suchen</string>
+    <string name="cd_close_search">Suche schließen</string>
+    <string name="cd_copy">Kopieren</string>
+    <string name="cd_edit">Bearbeiten</string>
+    <string name="cd_open">Öffnen</string>
+    <string name="cd_show">Anzeigen</string>
+    <string name="cd_hide">Ausblenden</string>
+    <string name="cd_new_entry">Neuer Eintrag</string>
+    <string name="cd_new_code">Code hinzufügen</string>
+
+    <!-- Anmelden -->
+    <string name="login_what">Melde dich bei deinem Bitwarden- oder Vaultwarden-Konto an.</string>
+    <string name="login_account">Das zuletzt verwendete Konto. Gib sein Master-Passwort ein.</string>
+    <string name="login_go">Anmelden</string>
+    <string name="login_server">Serveradresse</string>
+    <string name="login_email">E-Mail</string>
+    <string name="login_forget">Anderes Konto verwenden</string>
+    <string name="login_twofactor">Für dieses Konto ist die Zwei-Schritt-Anmeldung aktiv; diese App kann sie noch nicht beantworten.</string>
+    <string name="login_unreachable">Der Server war nicht erreichbar: %1$s</string>
+    <string name="login_failed">Das Konto ließ sich nicht öffnen: %1$s</string>
+    <string name="syncing">Wird abgeglichen…</string>
+    <string name="synced">Abgeglichen.</string>
+    <string name="sync_failed">Abgleich fehlgeschlagen: %1$s</string>
+    <string name="unlock_password">Master-Passwort</string>
+    <string name="unlock">Entsperren</string>
+    <string name="unlock_opening">Wird geöffnet…</string>
+    <string name="unlock_wrong">Dieses Passwort öffnet den Tresor nicht.</string>
+    <string name="unlock_fingerprint">Mit Fingerabdruck entsperren</string>
+    <string name="fingerprint_open_title">Tresor öffnen</string>
+    <string name="fingerprint_use_password">Passwort verwenden</string>
+    <string name="fingerprint_changed">Die Fingerabdrücke des Telefons haben sich geändert, deshalb ist die Entsperrung per Fingerabdruck aus. Gib das Master-Passwort einmal ein und schalte sie dann in den Einstellungen wieder ein.</string>
+    <string name="fingerprint_password_changed">Das Master-Passwort hat sich geändert, seit die Entsperrung per Fingerabdruck eingerichtet wurde, deshalb ist sie aus. Gib das neue Passwort einmal ein und schalte sie dann in den Einstellungen wieder ein.</string>
+    <string name="fingerprint_failed">Der Fingerabdrucksensor hat aufgegeben: %1$s. Das Master-Passwort öffnet den Tresor weiterhin.</string>
+
+    <!-- Der offene Tresor -->
+    <string name="home_codes">Codes</string>
+    <string name="home_all">Alle</string>
+    <string name="home_search">Suchen</string>
+    <string name="home_search_none">Nichts gefunden.</string>
+    <string name="home_no_codes">Noch keine Zwei-Schritt-Codes. Tippe auf +, um einen hinzuzufügen, oder hole die Codes in den Einstellungen aus einer anderen Authenticator-App.</string>
+    <string name="home_no_entries">Noch nichts in diesem Tresor. Tippe auf +, um eine Anmeldung hinzuzufügen.</string>
+    <string name="codes_press_to_copy">Tippe auf einen Code, um ihn zu kopieren.</string>
+    <string name="code_seconds">Noch %1$s s</string>
+    <string name="code_counter">Nächster Code auf Abruf</string>
+    <string name="code_next">Nächsten Code anzeigen</string>
+    <string name="code_unreadable">Code nicht lesbar</string>
+
+    <!-- Ein Eintrag -->
+    <string name="label_title">Titel</string>
+    <string name="label_username">Benutzername</string>
+    <string name="label_password">Passwort</string>
+    <string name="label_url">Website</string>
+    <string name="label_notes">Notizen</string>
+    <string name="label_code">Zwei-Schritt-Code</string>
+    <string name="entry_in_group">In %1$s</string>
+    <string name="entry_delete">Löschen</string>
+    <string name="entry_delete_armed">Löschen — landet im Papierkorb; erneut tippen</string>
+    <string name="deleted">In den Papierkorb verschoben.</string>
+    <string name="copied">%1$s kopiert. Die Zwischenablage wird in %2$s Sekunden geleert.</string>
+
+    <!-- Bearbeiten -->
+    <string name="edit_title">Bearbeiten</string>
+    <string name="edit_new_title">Neuer Eintrag</string>
+    <string name="save">Speichern</string>
+    <string name="edit_generate">Neues Passwort erzeugen</string>
+    <string name="edit_no_code">Keiner</string>
+    <string name="edit_code_is">%1$s Ziffern, alle %2$s Sekunden, %3$s</string>
+    <string name="edit_code_counter">%1$s Ziffern, zählerbasiert</string>
+    <string name="edit_code_steam">Steam Guard</string>
+    <string name="edit_add_code">Code hinzufügen</string>
+    <string name="edit_replace_code">Ersetzen</string>
+    <string name="edit_remove_code">Entfernen</string>
+    <string name="edit_remove_code_armed">Entfernen — erneut tippen</string>
+    <string name="edit_discard_armed">Änderungen nicht gespeichert. Erneut tippen, um ohne sie zu verlassen.</string>
+
+    <!-- Speichern -->
+    <string name="saving">Wird gespeichert…</string>
+    <string name="saved">Gespeichert.</string>
+    <string name="not_saved_failed">Nicht gespeichert: %1$s. Der Tresor ist unverändert; die Änderung bleibt erhalten, solange er offen ist.</string>
+    <string name="reload_failed">Der neuere Tresor ließ sich mit dem Passwort dieses Kontos nicht öffnen.</string>
+
+    <!-- Codes hinzufügen -->
+    <string name="add_code_title">Code hinzufügen</string>
+    <string name="add_codes_title">Codes hinzufügen</string>
+    <string name="add_code_camera">QR-Code scannen</string>
+    <string name="add_code_camera_settings">App-Einstellungen öffnen</string>
+    <string name="add_code_camera_settings_note">Die Kamera ist für Passwords ausgeschaltet. Erlaube sie unter Berechtigungen und komm dann zurück.</string>
+    <string name="add_code_camera_note">Halte das Telefon über den Code. Er wird gelesen, sobald er im Bild ist.</string>
+    <string name="add_code_picture">QR-Code in einem Bild lesen</string>
+    <string name="add_code_picture_note">Ein Screenshot oder ein Foto, das schon auf dem Telefon liegt.</string>
+    <string name="add_code_type">Geheimschlüssel eingeben</string>
+    <string name="add_code_file">Aus einer anderen Authenticator-App</string>
+    <string name="add_code_file_note">Ein kAuth-Backup oder seine exportierte Liste, ein Aegis-Export ohne Passwort oder eine Textdatei mit otpauth://-Links.</string>
+    <string name="add_code_paste">Oder füge einen Link ein: otpauth:// oder einen Google-Authenticator-Transferlink</string>
+    <string name="add_code_use_link">Diesen Link verwenden</string>
+    <string name="add_code_reading">Wird gelesen…</string>
+    <string name="add_code_no_qr">In diesem Bild wurde kein QR-Code gefunden. Ein näheres, geraderes Bild liest sich meist besser.</string>
+    <string name="add_code_first_of">%1$s Codes gefunden; der erste wird verwendet.</string>
+    <string name="add_code_done">Fertig</string>
+    <string name="scan_title">QR-Code scannen</string>
+    <string name="scan_hint">Halte den Code in das Quadrat. Er wird von selbst gelesen; du musst nichts drücken.</string>
+    <string name="scan_starting">Kamera wird gestartet…</string>
+    <string name="scan_not_two_step">Dieser Code ist kein Zwei-Schritt-Code.</string>
+    <string name="scan_no_permission">Zum Scannen braucht die App die Kamera. Wähle stattdessen ein Bild oder erlaube Passwords die Kamera in den Einstellungen des Telefons unter Apps.</string>
+    <string name="scan_unavailable">Die Kamera ließ sich nicht öffnen. Wähle stattdessen ein Bild des Codes.</string>
+    <string name="type_issuer">Seite oder Dienst</string>
+    <string name="type_account">Konto</string>
+    <string name="type_secret">Geheimschlüssel</string>
+    <string name="type_secret_bad">Das ist kein Geheimschlüssel: Er besteht aus den Buchstaben A bis Z und den Ziffern 2 bis 7.</string>
+    <string name="type_digits">Ziffern</string>
+    <string name="type_period">Ändert sich alle</string>
+    <string name="type_seconds">%1$s Sekunden</string>
+    <string name="type_algorithm">Algorithmus</string>
+    <string name="type_note">Die meisten Seiten verwenden 6 Ziffern, 30 Sekunden und SHA1. Ändere das nur, wenn die Seite es vorgibt.</string>
+
+    <!-- Codes hereinholen -->
+    <string name="review_title">Gefundene Codes</string>
+    <string name="review_add">Hinzufügen</string>
+    <string name="review_steam">Steam Guard</string>
+    <string name="review_counter">zählerbasiert</string>
+    <string name="review_unusual">%1$s Ziffern, %2$s s, %3$s</string>
+    <string name="review_duplicate">schon im Tresor</string>
+    <string name="import_google">Diese Codes kamen über einen Google-Authenticator-Transfer, der nicht speichert, wie oft ein Code wechselt: Jeder kommt mit 30 Sekunden an. Wenn eine Seite 60 verwendete, sind ihre Codes hier falsch; prüfe jeden einmal gegen die Seite und ändere ihn bei Bedarf unter Bearbeiten.</string>
+    <string name="import_google_short">Google-Authenticator-Transfers zählen jeden Code in 30-Sekunden-Schritten. Prüfe diesen einmal gegen die Seite.</string>
+    <string name="import_nothing">Dort ist nichts, was diese App als Code lesen kann.</string>
+    <string name="import_aegis_encrypted">Dieser Aegis-Export hat ein Passwort. Exportiere ihn in Aegis erneut ohne Passwort, hole ihn herein und lösche den Export dann.</string>
+    <string name="kauth_title">kAuth-Backup</string>
+    <string name="kauth_what">Das ist ein kAuth-Backup. Das Master-Passwort von kAuth öffnet es; es wird einmal hier verwendet und nicht gespeichert.</string>
+    <string name="kauth_password">Master-Passwort von kAuth</string>
+    <string name="kauth_open">Backup öffnen</string>
+    <string name="kauth_wrong">Dieses Passwort öffnet das Backup nicht.</string>
+    <plurals name="review_add_count">
+        <item quantity="one">%1$s Eintrag hinzufügen</item>
+        <item quantity="other">%1$s Einträge hinzufügen</item>
+    </plurals>
+    <plurals name="review_failures">
+        <item quantity="one">%1$s ließ sich nicht lesen:</item>
+        <item quantity="other">%1$s ließen sich nicht lesen:</item>
+    </plurals>
+    <plurals name="import_added">
+        <item quantity="one">%1$s Eintrag hinzugefügt.</item>
+        <item quantity="other">%1$s Einträge hinzugefügt.</item>
+    </plurals>
+
+    <!-- Einstellungen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_sync">Jetzt abgleichen</string>
+    <string name="settings_sync_note">Den Tresor erneut vom Server lesen.</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sign_out_note">Vergisst Server und E-Mail auf diesem Telefon. Der Tresor bleibt auf dem Server.</string>
+    <string name="settings_locking">Sperren</string>
+    <string name="settings_lock_after">Sperren, wenn die App verlassen wird</string>
+    <string name="settings_lock_leaving">Beim Verlassen</string>
+    <plurals name="settings_lock_minutes">
+        <item quantity="one">Nach %1$s Minute</item>
+        <item quantity="other">Nach %1$s Minuten</item>
+    </plurals>
+    <string name="settings_lock_note">Er sperrt außerdem, sobald der Bildschirm dunkel wird.</string>
+    <string name="settings_fingerprint">Mit Fingerabdruck entsperren</string>
+    <string name="settings_fingerprint_note">Das Master-Passwort wird verschlüsselt von einem Schlüssel im sicheren Schlüsselspeicher des Telefons gehalten, den nur ein registrierter Finger verwenden kann. Das Telefon zerstört diesen Schlüssel, wenn sich die Fingerabdrücke ändern, und das Passwort wird einmal erneut abgefragt.</string>
+    <string name="settings_fingerprint_no_hardware">Dieses Telefon hat keinen Fingerabdrucksensor, den Android als sicher einstuft.</string>
+    <string name="settings_fingerprint_none">Auf diesem Telefon ist noch kein Fingerabdruck registriert. Füge einen in den Einstellungen des Telefons unter Sicherheit hinzu.</string>
+    <string name="settings_fingerprint_other">Der Fingerabdrucksensor ist gerade nicht verfügbar (Android meldet %1$d).</string>
+    <string name="fingerprint_enrol_title">Mit Fingerabdruck entsperren</string>
+    <string name="fingerprint_enrol_subtitle">Ein Lesen, um das Master-Passwort dahinter zu halten.</string>
+    <string name="fingerprint_not_now">Jetzt nicht</string>
+    <string name="fingerprint_on">Entsperrung per Fingerabdruck ist an.</string>
+    <string name="fingerprint_off">Entsperrung per Fingerabdruck ist aus.</string>
+    <string name="fingerprint_cannot">Die Entsperrung per Fingerabdruck ließ sich nicht einrichten: %1$s</string>
+    <string name="settings_codes">Codes</string>
+    <string name="settings_vibrate">Vibrieren, wenn sich Codes ändern</string>
+    <string name="settings_vibrate_note">Ein kurzer Impuls, sobald sich die Codes ändern, solange sie auf dem Bildschirm sind. Er folgt der Touch-Vibrationseinstellung des Telefons.</string>
+    <string name="settings_other_apps">Andere Apps</string>
+    <string name="settings_fill">Anmeldungen in anderen Apps ausfüllen</string>
+    <string name="settings_fill_on">An.</string>
+    <string name="settings_fill_off">Aus. Tippe, um Passwords als Autofill-Dienst des Telefons zu wählen.</string>
+    <string name="settings_remember">Die App merken, für die eine Anmeldung gewählt wurde</string>
+    <string name="settings_remember_note">Fügt den Namen der App zu den Adressen des Eintrags hinzu, sodass er dort beim nächsten Mal zuerst angeboten wird.</string>
+    <string name="settings_duraspeed">Wenn das Ausfüllen nicht mehr erscheint</string>
+    <string name="settings_duraspeed_note">DuraSpeed hat Passwords vielleicht im Hintergrund gestoppt. Tippe, wähle Öffnen und schalte Passwords in seiner Liste ein.</string>
+    <string name="settings_bring_in">Codes hereinholen</string>
+    <string name="settings_bring_in_note">Aus kAuth, Aegis, Google Authenticator oder otpauth://-Links.</string>
+
+    <!-- In einer anderen App ausfüllen -->
+    <string name="fill_unlock">Passwords entsperren</string>
+    <string name="fill_search">Passwords durchsuchen</string>
+    <string name="fill_title">%1$s ausfüllen</string>
+    <string name="fill_remember">Für %1$s merken</string>
+    <string name="fill_none">Nichts passt.</string>
+
+    <!-- Der Passwortgenerator -->
+    <string name="gen_title">Ein Passwort erzeugen</string>
+    <string name="gen_open">Ein Passwort erzeugen</string>
+    <string name="gen_use">Verwenden</string>
+    <string name="gen_again">Noch eines</string>
+    <string name="gen_strength">Etwa %1$s Bit Zufall: %2$s.</string>
+    <string name="gen_weak">schwach, von einem entschlossenen Angreifer mit dem Tresor zu erraten</string>
+    <string name="gen_fair">in Ordnung für eine Website, zu kurz für ein Master-Passwort</string>
+    <string name="gen_strong">stark</string>
+    <string name="gen_very_strong">sehr stark</string>
+    <string name="gen_kind">Art</string>
+    <string name="gen_kind_chars">Zeichen</string>
+    <string name="gen_kind_words">Wörter</string>
+    <string name="gen_length">Länge</string>
+    <string name="gen_lower">Kleinbuchstaben</string>
+    <string name="gen_upper">Großbuchstaben</string>
+    <string name="gen_digits">Ziffern</string>
+    <string name="gen_symbols">Sonderzeichen</string>
+    <string name="gen_avoid">Verwechselbare Zeichen weglassen (l I 1 O 0 o)</string>
+    <string name="gen_words">Wörter</string>
+    <string name="gen_separator">Zwischen den Wörtern</string>
+    <string name="gen_sep_dash">Bindestrich</string>
+    <string name="gen_sep_space">Leerzeichen</string>
+    <string name="gen_sep_dot">Punkt</string>
+    <string name="gen_sep_underscore">Unterstrich</string>
+    <string name="gen_sep_none">Nichts</string>
+    <string name="gen_words_note">Wörter aus der großen Wortliste der EFF, 7.776 an der Zahl. Leichter zu tippen und zu merken als Zeichen; sechs Wörter ergeben ein gutes Master-Passwort.</string>
+
+    <string name="no_app_for_that">Dafür gibt es auf diesem Telefon keine App.</string>
+
+    <!-- Über -->
+    <string name="about_title">Passwords %1$s</string>
+    <string name="about_what">Ein Bitwarden- oder Vaultwarden-Konto, das mit dem gewählten Server Schritt hält.</string>
+    <string name="about_feed_the_llamas">Die Lamas füttern</string>
+    <string name="about_close">Schließen</string>
+    <string name="about_licences">Lizenzen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quelltext</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Passwords ist freie Software: GPL-3.0-only, Copyright wander wildwood. Es enthält außerdem Code von kAuth unter derselben Lizenz. Was darunter liegt, behält seine eigenen Lizenzen, jede auf ihrer eigenen Seite.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse lautet %1$s.</string>
+    <string name="about_privacy_head">Datenschutz</string>
+    <string name="about_privacy">Passwords spricht nur mit dem Bitwarden- oder Vaultwarden-Server, den du nennst, über HTTPS, und nur um dich anzumelden und deinen Tresor zu lesen und zu schreiben. Deine Passwörter werden auf diesem Telefon mit deinem Master-Passwort verschlüsselt, bevor sie gesendet werden; der Server sieht sie nie. Die Kamera wird nur benutzt, um einen Code zu lesen, auf den du sie richtest, und nichts vom Bild wird behalten. Die vollständige Erklärung steht in PRIVACY.md im Quelltext.</string>
+    <string name="about_terms_head">Bedingungen</string>
+    <string name="about_terms">Passwords wird so bereitgestellt, wie es ist, ohne jegliche Gewährleistung, wie es die GNU General Public License sagt, und du benutzt es auf eigenes Risiko. Der Tresor liegt auf deinem Server: Halte dort ein Backup, und merke dir das Master-Passwort, denn niemand kann es für dich wiederherstellen.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>
+    <string name="licences_full_mit">MIT-Lizenz (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+</resources>
