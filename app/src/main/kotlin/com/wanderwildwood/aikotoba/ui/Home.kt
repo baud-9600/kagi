@@ -22,10 +22,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,7 +40,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.mudita.mmd.components.buttons.FloatingActionButtonMMD
 import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.mudita.mmd.components.text.TextMMD
@@ -91,18 +88,11 @@ fun HomeScreen(
     Frame(
         title = stringResource(R.string.app_name),
         actions = {
+            BarButton(Icons.Add, stringResource(if (codes) R.string.cd_new_code else R.string.cd_new_entry)) {
+                if (codes) onNewCode() else onNewEntry()
+            }
             BarButton(Icons.Lock, stringResource(R.string.cd_lock)) { Session.lock() }
             BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings)
-        },
-        floating = {
-            FloatingActionButtonMMD(
-                onClick = if (codes) onNewCode else onNewEntry,
-                shape = androidx.compose.foundation.shape.CircleShape,
-                containerColor = MaterialTheme.colorScheme.onSurface,
-                contentColor = MaterialTheme.colorScheme.surface,
-            ) {
-                Icon(Icons.Add, contentDescription = stringResource(if (codes) R.string.cd_new_code else R.string.cd_new_entry), modifier = Modifier.size(30.dp))
-            }
         },
     ) {
         StoneTabs(listOf(stringResource(R.string.home_codes), stringResource(R.string.home_all)), if (codes) 0 else 1, { codes = it == 0; prefs.showCodes = codes })

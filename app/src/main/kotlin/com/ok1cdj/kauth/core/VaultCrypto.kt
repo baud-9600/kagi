@@ -9,7 +9,7 @@
  *
  * Modified for Passwords (aikotoba), 2026: the Argon2id step is no longer
  * BouncyCastle's but whatever [VaultCrypto.argon2id] is set to, so the app can
- * use the same native Argon2 it opens KeePass files with. Nothing else changed.
+ * use the same native Argon2 it opens Bitwarden accounts with. Nothing else changed.
  */
 
 package com.ok1cdj.kauth.core

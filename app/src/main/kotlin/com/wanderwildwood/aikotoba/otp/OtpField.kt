@@ -44,7 +44,7 @@ object OtpField {
         OtpSpec(if (steam) account.copy(digits = 5) else account, steam)
     }.getOrNull()
 
-    /** The link to keep in an item's `login.totp`. Steam's is marked the way KeePassXC marks it. */
+    /** The link to keep in an item's `login.totp`. Steam's is marked the way Bitwarden keeps it. */
     fun link(spec: OtpSpec): String {
         val base = OtpUri.build(spec.account)
         return if (spec.steam) "$base&encoder=steam" else base
@@ -79,7 +79,7 @@ object OtpField {
 
     /**
      * Steam Guard: RFC 4226's HMAC-SHA1 and dynamic truncation, then the 31-bit number written
-     * as five characters of Steam's alphabet, least significant first (as KeePassXC and Aegis do).
+     * as five characters of Steam's alphabet, least significant first (as Aegis does too).
      */
     internal fun steam(key: ByteArray, counter: Long): String {
         val msg = ByteArray(8)

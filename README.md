@@ -1,10 +1,10 @@
 # 合言葉 aikotoba — Passwords
 
-Sign-ins and their two-step codes, kept in a KeePass file. Open the file with your master
-password, copy a password or a code, or let other apps fill their sign-in screens from it. Built
-for the [Mudita Kompakt](https://mudita.com/products/kompakt/), and it will install on any
-Android 12 device. It has no internet permission: the file is the only copy, so a copy of it is
-the backup.
+Sign-ins and their two-step codes, kept in a Bitwarden or Vaultwarden account. Sign in with the
+server's address, the account's email and its master password; the app brings the vault down
+encrypted, decrypts it on the phone, and writes changes back to the server. Built for the
+[Mudita Kompakt](https://mudita.com/products/kompakt/), and it will install on any Android 12
+device.
 
 *Aikotoba* is 合言葉 — a watchword, the word that lets you through.
 
@@ -15,21 +15,23 @@ the backup.
 
 ## What it does
 
-- **Opens a KeePass (KDBX 3 or 4) file** wherever it lives: a folder on the phone, the folder
-  Nextcloud or Syncthing keeps in step, a Samba share or a Nextcloud through Cabinet. The same file opens in
-  KeePassXC on a computer, and changes made in either show up in the other.
-- **The keyboard's Done key unlocks.** Type the master password and press the key; there is no
-  second press. A key file, if the vault uses one, is chosen once on the same screen.
-- **Two-step codes beside the passwords.** Each entry can carry its code the way KeePassXC and
-  KeePassDX keep it (an `otp` field holding an `otpauth://` link; KeePassXC's older `TOTP Seed`
-  fields are read too). The Codes list shows every one; press a code to copy it. TOTP with
-  SHA-1, SHA-256 or SHA-512, any number of digits and seconds, counter-based HOTP, and Steam
-  Guard. The seconds until the codes change sit on the line above the list, beside the
-  magnifier, so they stay in view however far down a long list you are; a code on another
-  step says its own on its row. A search beside *Codes* and *All* narrows the list by name,
-  issuer or account as you type. Each time the codes change, the phone gives one short tick
-  while they are on screen
-  (Settings can turn it off; it follows the phone's own touch vibration setting).
+- **Signs in to Bitwarden or Vaultwarden** at the address you give it, over HTTPS. The app asks
+  the server how the account's key is made (PBKDF2-SHA256 or Argon2id), derives it on the phone,
+  and logs in with the one-iteration hash the server expects. Neither the master password nor
+  the master key is ever sent.
+- **The vault is decrypted on the phone.** The server stores and returns encrypted fields; the
+  app encrypts each item with its own random key, and that key with the account's symmetric key,
+  exactly as the other Bitwarden clients do. Changes made here show up in the official apps and
+  the web vault, and the other way round.
+- **Two-step codes beside the passwords.** Each login can carry its code in Bitwarden's `totp`
+  field, either an `otpauth://` link or the bare base32 secret. The Codes list shows every one;
+  press a code to copy it. TOTP with SHA-1, SHA-256 or SHA-512, any number of digits and seconds,
+  counter-based HOTP, and Steam Guard. The seconds until the codes change sit on the line above
+  the list, beside the magnifier, so they stay in view however far down a long list you are; a
+  code on another step says its own on its row. A search beside *Codes* and *All* narrows the
+  list by name, issuer or account as you type. Each time the codes change, the phone gives one
+  short tick while they are on screen (Settings can turn it off; it follows the phone's own
+  touch vibration setting).
 - **Adds a code** by scanning its QR code with the app's own scanner, which reads the camera's
   live picture and goes on to the code as soon as one is in view, with nothing to press; from a
   picture already on the phone; from a pasted `otpauth://` link; or from the secret typed by hand.
@@ -44,55 +46,47 @@ the backup.
 - **Copies with a clock on it.** A copied password or code is taken off the clipboard thirty
   seconds later, and it is marked sensitive so a keyboard that keeps a clipboard history leaves
   it out.
-- **Fills sign-ins in other apps** (Android's autofill). Entries are offered to a page in a browser
-  whose address is theirs, and to an app that the entry names; anything else is a search away,
-  and a sign-in picked by hand can be remembered for that app. A web page shown inside some other
-  app counts as that app, since the app can read what is filled into it. While the vault is locked the offer is
-  a single line that unlocks it.
+- **Fills sign-ins in other apps** (Android's autofill). Entries are offered to a page in a
+  browser whose address is theirs, and to an app that the entry names; anything else is a search
+  away, and a sign-in picked by hand can be remembered for that app. A web page shown inside some
+  other app counts as that app, since the app can read what is filled into it. While the vault is
+  locked the offer is a single line that unlocks it.
 - **Locks itself** when the screen goes dark, and after a few minutes away from the app (on
   leaving, 1, 5 or 15 minutes). No screenshots, nothing in the Recents picture.
 - **Opens with a fingerprint**, if you ask it to in Settings. The master password is then kept
-  encrypted by a key in the phone's secure key store that only a registered finger can use, the
-  way KeePassDX does it; a fingerprint added or removed on the phone destroys that key, and the
-  password is asked for once again. The password field is always there beside it, and turning
-  the setting off deletes the key and what it kept.
+  encrypted by a key in the phone's secure key store that only a registered finger can use; a
+  fingerprint added or removed on the phone destroys that key, and the password is asked for once
+  again. The password field is always there beside it, and turning the setting off deletes the key
+  and what it kept.
 
-## The file is the backup
+## The server is the copy
 
-There is no cloud of this app's own, and no account. The vault is one file, and that file is
-the only copy unless you make another. Keep it in a folder that something copies elsewhere
-(Nextcloud, Syncthing, a share), or use **Settings → Save a copy** now and then. A copy stays
-locked with the same master password. Forget that password and nobody can open the file,
-this app included.
+There is no cloud of this app's own, and no account made by it. The vault is the Bitwarden or
+Vaultwarden account you sign in to, and that account's own backup is the backup. On a
+self-hosted Vaultwarden, back up its database and data directory the way its documentation says.
+A copy of that data stays locked with the same master password. Forget that password and nobody
+can open the vault, this app included.
 
-Saving is careful, because of that:
-
-- Before writing, the file is read again. If another phone or computer saved it since it was
-  opened, nothing is written; you choose to open the newer file, save yours as a copy, or replace
-  theirs.
-- What is about to be replaced is kept inside the app first, and **Settings → Put back the file
-  from before the last save** restores it.
-- The new file is written whole, flushed and read back, and anything but an exact match puts the
-  old one back. If the phone dies part way, the next unlock says so and offers the copy from
-  before.
-
-Every save runs the vault's key derivation again (KeePass changes the file's salt on each save),
-so a save takes as long as an unlock.
+Nothing is kept on the phone between locks: no vault file, no cache of entries. What the app
+remembers is the server address, the email, the device name it gave the server, and how you like
+it to behave. With fingerprint unlock on, it keeps the master password encrypted by the phone's
+key store and nothing else.
 
 ## What it does not do
 
-- **Nothing leaves the phone through it.** The app has no internet permission. It does not
-  sync; whatever already syncs the folder does.
+- **It does not sync in the background.** The vault is read when you sign in, when you press
+  **Settings → Sync now**, and after each change. There is no push notification and no timer.
+- **Only logins are shown.** Cards, identities, secure notes, attachments, passkeys and
+  organisation collections are not edited here. A login's other addresses and custom fields are
+  kept when it is changed.
+- **Two-step login to the server is not answered yet.** An account that asks for a code at
+  sign-in is told so plainly.
+- **No account creation, master password change, or self-signed certificates.** Use the official
+  web vault for account changes, and a certificate Android trusts for the server.
 - **The camera only for scanning.** The permission is asked the first time a code is scanned,
   the picture is read as it comes and nothing of it is kept, and a picture already on the phone
   still works without it.
 - **Not saved from other apps.** Filling never offers to save what you typed elsewhere.
-- **A read-only vault stays read-only.** A file the app was only allowed to read (a server's
-  file through Cabinet before its version 0.3.0, for one) is not written; the list says so at the
-  top, changes are kept while the vault is open, and pressing that line saves the vault to a
-  file you choose, which becomes the vault. From Cabinet 0.3.0, a vault on a Samba share or a
-  Nextcloud, chosen through Cabinet in the system's file picker, is saved back to the server, and
-  Cabinet refuses to replace it if another device saved it meanwhile.
 
 ## On the Kompakt: DuraSpeed
 
@@ -104,9 +98,8 @@ list.
 ## Moving from kAuth
 
 1. In kAuth, make an encrypted backup. It is locked with kAuth's master password.
-2. In Passwords, open or make a vault, then **Settings → Bring in codes → From another
-   authenticator**, and choose the backup. kAuth's master password opens it here once; it is not
-   kept.
+2. In Passwords, sign in, then **Settings → Bring in codes → From another authenticator**, and
+   choose the backup. kAuth's master password opens it here once; it is not kept.
 3. Tick the codes to bring in and press *Add*. Each becomes an entry with its code.
 4. Check one or two codes against the sites, then delete the kAuth backup file if it is no
    longer wanted.
@@ -122,8 +115,9 @@ A release build needs a keystore at `signing/signing.keystore` with a matching
 `signing/signing.properties`. There is no fallback key in this repository: without one, a
 release build comes out unsigned rather than wrongly signed.
 
-`tools/make-test-vault.py` makes the test vaults with pykeepass, a KeePass implementation
-independent of the one inside the app.
+The local debug build installs as `de.asdfghasdfgh`. A debug build also permits plain HTTP, so a
+Vaultwarden on the local network can be tried before it has a certificate; release builds require
+HTTPS.
 
 ## Getting it, and keeping it
 
@@ -138,11 +132,13 @@ For updates without doing this by hand, add this repository to
 
 ## Whose work is inside
 
-- [kotpass](https://github.com/keemobile/kotpass) (MIT) reads and writes the KeePass files.
-  None of the vault's cryptography is written in this app.
+- The Bitwarden vault format and API are [Bitwarden](https://bitwarden.com)'s, and
+  [Vaultwarden](https://github.com/dani-garcia/vaultwarden) is their compatible self-hosted
+  implementation. The client side here is this app's own code, checked against Bitwarden's
+  published test vectors.
 - [Argon2Kt](https://github.com/lambdapioneer/argon2kt) (MIT), around the reference
-  [Argon2](https://github.com/P-H-C/phc-winner-argon2) in C (CC0), derives the key, so a vault
-  tuned on a computer opens in seconds on the phone.
+  [Argon2](https://github.com/P-H-C/phc-winner-argon2) in C (CC0), derives an Argon2id account key
+  in seconds on the phone.
 - [kAuth](https://github.com/ok1cdj/kAuth) by Ondrej Kolonicny (OK1CDJ) (GPL-3.0-or-later):
   the code generation, the `otpauth://` and Google Authenticator transfer readers, and kAuth's
   backup format are its own files, under `com/ok1cdj/kauth/core`, with their notices. One change,

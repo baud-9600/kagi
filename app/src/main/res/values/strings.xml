@@ -22,11 +22,6 @@
     <string name="cd_new_code">Add a code</string>
 
     <!-- First open: no vault chosen yet. -->
-    <string name="start_what">Passwords keeps sign-ins and their two-step codes in a Bitwarden or Vaultwarden account.</string>
-    <string name="start_file">Sign in with the server address, the account\'s email and its master password.</string>
-    <string name="start_open">Open a vault file</string>
-    <string name="start_new">Make a new vault</string>
-    <string name="new_vault_file_name">Passwords.kdbx</string>
 
     <!-- Unlocking. -->
     <string name="login_what">Sign in to your Bitwarden or Vaultwarden account.</string>
@@ -44,34 +39,14 @@
     <string name="unlock">Unlock</string>
     <string name="unlock_opening">Opening…</string>
     <string name="unlock_wrong">That password does not open this vault.</string>
-    <string name="unlock_not_keepass">This file did not open as a KeePass vault: %1$s</string>
-    <string name="unlock_unreadable">The file could not be read: %1$s. If it was moved or its app removed, choose it again.</string>
-    <string name="unlock_visiting">Opened from another app, for now. Choose it with Open a different vault to have it remembered.</string>
-    <string name="unlock_other">Open a different vault</string>
-    <string name="key_file_add">Needs a key file too? Choose it</string>
-    <string name="key_file_is">Key file: %1$s (press to remove)</string>
-    <string name="key_file_unreadable">That key file could not be read.</string>
-    <string name="unlock_unreachable">The vault file cannot be reached. If it was moved, or the app that keeps it was removed, choose it again with Open a different vault.</string>
     <string name="unlock_fingerprint">Unlock with fingerprint</string>
     <string name="fingerprint_open_title">Open the vault</string>
     <string name="fingerprint_use_password">Use the password</string>
     <string name="fingerprint_changed">The phone\'s fingerprints have changed, so fingerprint unlock is off. Type the master password once, then turn it on again in Settings.</string>
     <string name="fingerprint_password_changed">The master password has changed since fingerprint unlock was set up, so it is off. Type the new password once, then turn it on again in Settings.</string>
     <string name="fingerprint_failed">The fingerprint sensor gave up: %1$s. The master password still opens the vault.</string>
-    <string name="interrupted">The last save to this file may not have finished: the phone stopped part way. The copy from before that save is kept.</string>
-    <string name="interrupted_put_back">Put back the copy from before</string>
-    <string name="interrupted_leave">Leave the file as it is</string>
 
     <!-- A new vault. -->
-    <string name="create_title">New vault</string>
-    <string name="create_what">Choose the master password. It is the only way in: nobody, this app included, can open the vault without it.</string>
-    <string name="create_password">Master password</string>
-    <string name="create_again">The same again</string>
-    <string name="create_go">Make the vault</string>
-    <string name="create_making">Making the vault…</string>
-    <string name="create_too_short">At least 8 characters.</string>
-    <string name="create_mismatch">The two do not match.</string>
-    <string name="create_failed">The vault could not be written: %1$s</string>
 
     <!-- The open vault. -->
     <string name="home_codes">Codes</string>
@@ -85,10 +60,6 @@
     <string name="code_counter">Next code on request</string>
     <string name="code_next">Show the next code</string>
     <string name="code_unreadable">Code unreadable</string>
-    <string name="unsaved_retry">Not saved to the file yet. Press to try again.</string>
-    <string name="unsaved_read_only">Changes are not saved: this file is read only. Press to save the vault to a file of your choosing; it becomes the vault from then on.</string>
-    <string name="read_only_strip">Read only: this file came from somewhere this app cannot write to. Press to save to another file if you want to make changes.</string>
-    <string name="saved_to_new_file">Saved to the new file. That file is the vault now.</string>
 
     <!-- One entry. -->
     <string name="label_title">Title</string>
@@ -121,16 +92,8 @@
     <!-- Saving. -->
     <string name="saving">Saving…</string>
     <string name="saved">Saved.</string>
-    <string name="not_saved_read_only">Not saved: this file is read only. The change is kept while the vault is open; press the line at the top of the list to save it to a file you choose.</string>
     <string name="not_saved_failed">Not saved: %1$s. The file is as it was, and the change is kept while the vault stays open.</string>
-    <string name="not_saved_failed_unsure">Not saved: %1$s. The file may be damaged; the copy from before is kept, and Settings can put it back.</string>
     <string name="reload_failed">The newer file could not be opened with this vault\'s password.</string>
-    <string name="conflict_what">The vault file changed since it was opened: another phone or computer saved it. This change is not in the file yet.</string>
-    <string name="conflict_reload">Open the newer file (this change is dropped)</string>
-    <string name="conflict_copy">Save this version as a copy</string>
-    <string name="conflict_copy_name">Passwords (this phone).kdbx</string>
-    <string name="conflict_replace">Replace the newer file with this one</string>
-    <string name="conflict_replace_armed">Replace — their change is lost; tap again</string>
 
     <!-- Adding codes. -->
     <string name="add_code_title">Add a code</string>
@@ -202,11 +165,6 @@
     <string name="settings_sync_note">Read the vault from the server again.</string>
     <string name="settings_sign_out">Sign out</string>
     <string name="settings_sign_out_note">Forgets the server and email on this phone. The vault stays on the server.</string>
-    <string name="previous_put_back">The file from before the last save is back. Unlock to see it.</string>
-    <string name="previous_failed">The copy from before could not be put back.</string>
-    <string name="password_what">The vault is written again at once, locked with the new password. A copy saved before still opens with the old one.</string>
-    <string name="password_go">Change it</string>
-    <string name="password_changed">Master password changed.</string>
     <string name="settings_locking">Locking</string>
     <string name="settings_lock_after">Lock when away from the app</string>
     <string name="settings_lock_leaving">On leaving</string>
@@ -222,13 +180,10 @@
     <string name="settings_fingerprint_other">The fingerprint sensor is not available right now (Android says %1$d).</string>
     <string name="fingerprint_enrol_title">Unlock with fingerprint</string>
     <string name="fingerprint_enrol_subtitle">One reading, to keep the master password behind it.</string>
-    <string name="fingerprint_keep_title">Keep fingerprint unlock</string>
-    <string name="fingerprint_keep_subtitle">The master password changed. One reading keeps the new one behind the fingerprint.</string>
     <string name="fingerprint_not_now">Not now</string>
     <string name="fingerprint_on">Fingerprint unlock is on.</string>
     <string name="fingerprint_off">Fingerprint unlock is off.</string>
     <string name="fingerprint_cannot">Fingerprint unlock could not be set up: %1$s</string>
-    <string name="fingerprint_off_password_changed">Fingerprint unlock is off: the master password changed. Settings can turn it on again.</string>
     <string name="settings_codes">Codes</string>
     <string name="settings_vibrate">Vibrate when codes change</string>
     <string name="settings_vibrate_note">A short tick each time the codes change, while they are on screen. It follows the phone\'s touch vibration setting.</string>
@@ -242,8 +197,6 @@
     <string name="settings_duraspeed_note">DuraSpeed may have stopped Passwords in the background. Press, choose Open, and switch Passwords on in its list.</string>
     <string name="settings_bring_in">Bring in codes</string>
     <string name="settings_bring_in_note">From kAuth, Aegis, Google Authenticator, or otpauth:// links.</string>
-    <string name="copy_saved">Copy saved.</string>
-    <string name="copy_failed">The copy could not be saved.</string>
 
     <!-- Filling in another app. -->
     <string name="fill_unlock">Unlock Passwords</string>

@@ -128,6 +128,25 @@ class Cipher(
         if (uris.none { it.value.equals(address, ignoreCase = true) }) uris.add(CipherUri(address, null))
     }
 
+    /** A copy to change, so a failed request leaves the open vault exactly as it was. */
+    fun copyForChange(): Cipher = Cipher(
+        uuid = uuid,
+        serverId = serverId,
+        folderId = folderId,
+        favorite = favorite,
+        reprompt = reprompt,
+        itemKey = itemKey,
+        keyEnc = keyEnc,
+        name = name,
+        username = username,
+        password = password,
+        totp = totp,
+        notes = notes,
+        uris = uris.map { it.copy() }.toMutableList(),
+        fields = fields.map { it.copy() }.toMutableList(),
+        raw = raw,
+    )
+
     companion object {
         const val APP_SCHEME = "androidapp://"
 
@@ -234,25 +253,29 @@ class Vault(
 
     fun update(uuid: UUID, draft: Draft): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
-        applyDraft(current, draft)
-        client.updateCipher(current.serverId, current.body())
-        return Vault(client, userKey, ciphers, folders)
+        val changed = current.copyForChange()
+        applyDraft(changed, draft)
+        client.updateCipher(current.serverId, changed.body())
+        return replace(changed)
     }
 
     fun setOtp(uuid: UUID, link: String): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
-        current.totp = link
-        client.updateCipher(current.serverId, current.body())
-        return Vault(client, userKey, ciphers, folders)
+        val changed = current.copyForChange().also { it.totp = link }
+        client.updateCipher(current.serverId, changed.body())
+        return replace(changed)
     }
 
     /** Add an address (usually an `androidapp://` claim) and keep it on the server. */
     fun addUri(uuid: UUID, address: String): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
-        current.addUri(address)
-        client.updateCipher(current.serverId, current.body())
-        return Vault(client, userKey, ciphers, folders)
+        val changed = current.copyForChange().also { it.addUri(address) }
+        client.updateCipher(current.serverId, changed.body())
+        return replace(changed)
     }
+
+    private fun replace(changed: Cipher): Vault =
+        Vault(client, userKey, ciphers.map { if (it.uuid == changed.uuid) changed else it }, folders)
 
     fun delete(uuid: UUID): Vault {
         val current = cipher(uuid) ?: return this

@@ -82,7 +82,13 @@ class BitwardenClient(
         obj(authorized("PUT", "/api/ciphers/$id", Json.stringify(body)))
 
     fun deleteCipher(id: String) {
-        authorized("DELETE", "/api/ciphers/$id", null)
+        // Into the server's trash, as the other clients do, so a deletion can be undone there.
+        try {
+            authorized("PUT", "/api/ciphers/$id/delete", null)
+        } catch (e: Failure) {
+            if (e.status != 404 && e.status != 405) throw e
+            authorized("DELETE", "/api/ciphers/$id", null)
+        }
     }
 
     private fun authorized(method: String, path: String, body: String?): String {
@@ -104,6 +110,9 @@ class BitwardenClient(
             mapOf(
                 "grant_type" to "refresh_token",
                 "client_id" to "android",
+                "deviceType" to "1",
+                "deviceIdentifier" to deviceId,
+                "deviceName" to deviceName,
                 "refresh_token" to current.refresh,
             ),
         )
