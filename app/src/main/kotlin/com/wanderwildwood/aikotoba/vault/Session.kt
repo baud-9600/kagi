@@ -99,7 +99,8 @@ object Session {
         return try {
             val json = current.vault.client.sync()
             val vault = Vault.fromSync(json, current.vault.userKey, current.vault.client)
-            _state.value = current.copy(vault = vault, revision = current.revision + 1)
+            // A lock while the server was answering must win: do not bring the vault back.
+            if (_state.value === current) _state.value = current.copy(vault = vault, revision = current.revision + 1)
             Opened.Done
         } catch (e: BitwardenClient.Failure) {
             if (e.status == 0) Opened.Unreachable(e.message ?: "the server could not be reached")
@@ -117,7 +118,8 @@ object Session {
         val current = _state.value ?: return Saved.Failed("the account is locked")
         return try {
             val vault = change(current.vault)
-            _state.value = current.copy(vault = vault, revision = current.revision + 1)
+            // A lock while the change was going up must win: do not bring the vault back.
+            if (_state.value === current) _state.value = current.copy(vault = vault, revision = current.revision + 1)
             Saved.Done
         } catch (e: BitwardenClient.Failure) {
             Saved.Failed(e.message ?: "the server answered ${e.status}")

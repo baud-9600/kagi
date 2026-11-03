@@ -254,7 +254,7 @@ fun UnlockScreen(
                         problem != null -> Say(problem!!, bold = true)
                     }
                     Spacer(Modifier.height(8.dp))
-                    FootButton(stringResource(R.string.unlock), enabled = !busy) { signIn() }
+                    FootButton(stringResource(if (savedAccount != null) R.string.unlock else R.string.login_go), enabled = !busy) { signIn() }
                 }
             }
             if (fingerprint) {
