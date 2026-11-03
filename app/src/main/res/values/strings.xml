@@ -22,13 +22,24 @@
     <string name="cd_new_code">Add a code</string>
 
     <!-- First open: no vault chosen yet. -->
-    <string name="start_what">Passwords keeps sign-ins and their two-step codes in a KeePass file, the kind KeePassXC opens on a computer.</string>
-    <string name="start_file">That file is the only copy. Keep it in a folder that Nextcloud, Syncthing or a share copies somewhere else, or save a copy now and then: the copy is the backup. Nothing is sent anywhere by this app.</string>
+    <string name="start_what">Passwords keeps sign-ins and their two-step codes in a Bitwarden or Vaultwarden account.</string>
+    <string name="start_file">Sign in with the server address, the account\'s email and its master password.</string>
     <string name="start_open">Open a vault file</string>
     <string name="start_new">Make a new vault</string>
     <string name="new_vault_file_name">Passwords.kdbx</string>
 
     <!-- Unlocking. -->
+    <string name="login_what">Sign in to your Bitwarden or Vaultwarden account.</string>
+    <string name="login_account">The account last used. Type its master password.</string>
+    <string name="login_server">Server address</string>
+    <string name="login_email">Email</string>
+    <string name="login_forget">Use another account</string>
+    <string name="login_twofactor">This account has two-step login on, which this app cannot answer yet.</string>
+    <string name="login_unreachable">The server could not be reached: %1$s</string>
+    <string name="login_failed">The account did not open: %1$s</string>
+    <string name="syncing">Syncing…</string>
+    <string name="synced">Synced.</string>
+    <string name="sync_failed">Could not sync: %1$s</string>
     <string name="unlock_password">Master password</string>
     <string name="unlock">Unlock</string>
     <string name="unlock_opening">Opening…</string>
@@ -186,18 +197,13 @@
 
     <!-- Settings. -->
     <string name="settings_title">Settings</string>
-    <string name="settings_vault">Vault</string>
-    <string name="settings_file">Vault file</string>
-    <string name="settings_file_read_only">%1$s (read only)</string>
-    <string name="settings_copy">Save a copy</string>
-    <string name="settings_copy_note">The file is the only copy of the vault, and a copy of it is the backup. It stays locked with the same master password.</string>
-    <string name="settings_previous">Put back the file from before the last save</string>
-    <string name="settings_previous_note">Each save keeps the file as it was, inside this app, until the next.</string>
-    <string name="settings_previous_armed">Put back — this replaces the vault file; tap again</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_sync">Sync now</string>
+    <string name="settings_sync_note">Read the vault from the server again.</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_sign_out_note">Forgets the server and email on this phone. The vault stays on the server.</string>
     <string name="previous_put_back">The file from before the last save is back. Unlock to see it.</string>
     <string name="previous_failed">The copy from before could not be put back.</string>
-    <string name="settings_password">Change the master password</string>
-    <string name="settings_password_key_file">This vault also needs a key file. Change its password in KeePassXC on a computer.</string>
     <string name="password_what">The vault is written again at once, locked with the new password. A copy saved before still opens with the old one.</string>
     <string name="password_go">Change it</string>
     <string name="password_changed">Master password changed.</string>
@@ -231,13 +237,11 @@
     <string name="settings_fill_on">On.</string>
     <string name="settings_fill_off">Off. Press to choose Passwords as the phone\'s autofill service.</string>
     <string name="settings_remember">Remember the app a sign-in was picked for</string>
-    <string name="settings_remember_note">Writes the app\'s name into the entry, so it is offered there first next time.</string>
+    <string name="settings_remember_note">Adds the app\'s name to the entry\'s addresses, so it is offered there first next time.</string>
     <string name="settings_duraspeed">If fill stops appearing</string>
     <string name="settings_duraspeed_note">DuraSpeed may have stopped Passwords in the background. Press, choose Open, and switch Passwords on in its list.</string>
     <string name="settings_bring_in">Bring in codes</string>
     <string name="settings_bring_in_note">From kAuth, Aegis, Google Authenticator, or otpauth:// links.</string>
-    <string name="settings_close">Close this vault</string>
-    <string name="settings_close_note">The file stays where it is; this app just stops opening it.</string>
     <string name="copy_saved">Copy saved.</string>
     <string name="copy_failed">The copy could not be saved.</string>
 
@@ -280,7 +284,7 @@
 
     <!-- About. -->
     <string name="about_title">Passwords %1$s</string>
-    <string name="about_what">A KeePass vault on this phone. The file is the only copy, so a copy of it is the backup.</string>
+    <string name="about_what">A Bitwarden or Vaultwarden account, kept in step with the server you chose.</string>
     <string name="about_feed_the_llamas">Feed the llamas</string>
     <string name="about_close">Close</string>
     <string name="about_licences">Licences</string>
@@ -291,9 +295,9 @@
     <string name="licences_back">Back</string>
     <string name="about_no_browser_address">No browser is installed. The address is %1$s.</string>
     <string name="about_privacy_head">Privacy</string>
-    <string name="about_privacy">Passwords sends nothing anywhere: it has no permission to use the internet. Your passwords stay in the KeePass file you chose, encrypted with your master password. The camera is used only to read a code you point it at, and nothing of the picture is kept. The full statement is PRIVACY.md in the source.</string>
+    <string name="about_privacy">Passwords talks only to the Bitwarden or Vaultwarden server you name, over HTTPS, and only to sign in and to read and write your vault. Your passwords are encrypted on this phone with your master password before they are sent; the server never sees them. The camera is used only to read a code you point it at, and nothing of the picture is kept. The full statement is PRIVACY.md in the source.</string>
     <string name="about_terms_head">Terms</string>
-    <string name="about_terms">Passwords is provided as it is, without any warranty of any kind, as the GNU General Public License says, and you use it at your own risk. The vault file is the only copy of your passwords: keep a copy of it somewhere safe, and remember the master password, because nobody can recover it for you.</string>
+    <string name="about_terms">Passwords is provided as it is, without any warranty of any kind, as the GNU General Public License says, and you use it at your own risk. The vault lives on your server: keep a backup there, and remember the master password, because nobody can recover it for you.</string>
     <string name="licences_full_head">Full texts</string>
     <string name="licences_full_gpl">GNU General Public License v3 (full text)</string>
     <string name="licences_full_apache">Apache License 2.0 (full text)</string>

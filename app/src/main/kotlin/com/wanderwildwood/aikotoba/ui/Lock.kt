@@ -1,7 +1,6 @@
 package com.wanderwildwood.aikotoba.ui
 
 import android.content.Context
-import android.net.Uri
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -36,66 +35,48 @@ import androidx.compose.ui.unit.dp
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.text_field.TextFieldMMD
 import com.wanderwildwood.aikotoba.Locker
+import com.wanderwildwood.aikotoba.Prefs
 import com.wanderwildwood.aikotoba.R
+import com.wanderwildwood.aikotoba.vault.BitwardenClient
 import com.wanderwildwood.aikotoba.vault.Fingerprint
 import com.wanderwildwood.aikotoba.vault.Session
-import com.wanderwildwood.aikotoba.vault.VaultFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Nothing chosen yet: open a vault file, or make one. */
-@Composable
-fun StartScreen(onOpened: (Uri) -> Unit, onNew: (Uri) -> Unit, onAbout: (() -> Unit)?, onGenerate: (() -> Unit)? = null) {
-    val pick = rememberVaultPicker(onOpened)
-    val make = rememberFileMaker(onNew)
-    val newName = stringResource(R.string.new_vault_file_name)
-    Frame(
-        title = stringResource(R.string.app_name),
-        actions = { if (onAbout != null) BarButton(Icons.Info, stringResource(R.string.cd_about), onAbout) },
-    ) {
-        PagedColumn(Modifier.fillMaxWidth()) {
-            item { Say(stringResource(R.string.start_what), Modifier.padding(top = 8.dp)) }
-            item { Say(stringResource(R.string.start_file)) }
-            item {
-                Column(Modifier.padding(16.dp)) {
-                    FootButton(stringResource(R.string.start_open), onClick = pick)
-                    Spacer(Modifier.height(12.dp))
-                    FootButton(stringResource(R.string.start_new)) { make(newName) }
-                }
-            }
-            if (onGenerate != null) item { PlainRow(stringResource(R.string.gen_open), onPress = onGenerate) }
-        }
-    }
-}
-
 /**
- * The master password, and the keyboard's own Done key opens the vault: there is no separate
- * press to make after typing it. With fingerprint unlock on for this vault, the phone's
- * fingerprint sheet comes up first and a button brings it back; the password field stays.
+ * The way in: the server, the email and the master password, or a fingerprint that keeps the
+ * master password behind the phone's key store. The account last used is filled in; the password
+ * never is.
  */
 @Composable
 fun UnlockScreen(
-    uri: Uri,
-    visiting: Boolean,
-    onOther: (Uri) -> Unit,
-    onNew: (Uri) -> Unit,
+    prefs: Prefs,
+    onLoggedIn: () -> Unit,
     onAbout: (() -> Unit)?,
-    onUnlocked: () -> Unit = {},
     onGenerate: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
-    var password by remember(uri) { mutableStateOf("") }
+    val savedServer = prefs.server
+    val savedEmail = prefs.email
+    val savedAccount = if (!savedServer.isNullOrBlank() && !savedEmail.isNullOrBlank()) {
+        Session.accountKey(savedServer, savedEmail)
+    } else {
+        null
+    }
+    var server by remember(savedServer) { mutableStateOf(savedServer.orEmpty()) }
+    var email by remember(savedEmail) { mutableStateOf(savedEmail.orEmpty()) }
+    var password by remember { mutableStateOf("") }
     var shown by remember { mutableStateOf(false) }
-    var keyFile by remember(uri) { mutableStateOf<Pair<String, ByteArray>?>(null) }
     var busy by remember { mutableStateOf(false) }
-    var problem by remember(uri) { mutableStateOf<String?>(null) }
-    val name = remember(uri) { VaultFile(context, uri).name() }
-    var interrupted by remember(uri) { mutableStateOf(false) }
-    var fingerprint by remember(uri) { mutableStateOf(false) }
-    val focus = remember { FocusRequester() }
+    var problem by remember { mutableStateOf<String?>(null) }
+    var fingerprint by remember(savedAccount) {
+        mutableStateOf(savedAccount != null && Fingerprint.enrolledFor(context, savedAccount) && Fingerprint.available(context) is Fingerprint.Available.Yes)
+    }
+    val passwordFocus = remember { FocusRequester() }
+    val serverFocus = remember { FocusRequester() }
     val fingerprintTitle = stringResource(R.string.fingerprint_open_title)
     val fingerprintNegative = stringResource(R.string.fingerprint_use_password)
 
@@ -103,114 +84,107 @@ fun UnlockScreen(
         when (r) {
             Session.Opened.Done -> {
                 password = ""
-                onUnlocked()
+                problem = null
+                onLoggedIn()
             }
             Session.Opened.WrongPassword -> if (byFingerprint) {
-                // The file's password was changed elsewhere (a computer): what was kept no longer opens it.
+                // The password was changed elsewhere: what was kept no longer opens the account.
                 Fingerprint.forget(context)
                 fingerprint = false
                 problem = context.getString(R.string.fingerprint_password_changed)
             } else {
                 problem = context.getString(R.string.unlock_wrong)
             }
-            is Session.Opened.NotKeePass -> problem = context.getString(R.string.unlock_not_keepass, r.reason)
-            is Session.Opened.Unreadable -> problem = context.getString(R.string.unlock_unreadable, r.reason)
+            Session.Opened.TwoFactor -> problem = context.getString(R.string.login_twofactor)
+            is Session.Opened.Unreachable -> problem = context.getString(R.string.login_unreachable, r.reason)
+            is Session.Opened.Failed -> problem = context.getString(R.string.login_failed, r.reason)
         }
     }
 
-    fun unlock() {
-        if (busy || password.isEmpty() && keyFile == null) return
+    fun signIn() {
+        if (busy || email.isBlank() || password.isEmpty() || server.isBlank()) return
         busy = true
         problem = null
         keyboard?.hide()
         scope.launch {
-            val r = withContext(Dispatchers.IO) { Session.unlock(context, uri, password, keyFile?.second) }
+            val r = withContext(Dispatchers.IO) { Session.login(context, server, email, password) }
             busy = false
+            if (r == Session.Opened.Done) {
+                val open = Session.open
+                prefs.server = open?.server ?: BitwardenClient.normalizeServer(server)
+                prefs.email = open?.email ?: email.trim()
+                fingerprint = savedAccount != null && Fingerprint.enrolledFor(context, prefs.accountKey.orEmpty())
+            }
             opened(r, byFingerprint = false)
         }
     }
 
     /** The phone's fingerprint sheet; what it unlocks is the master password, kept encrypted. */
     fun unlockByFingerprint() {
-        if (busy) return
+        if (busy || savedAccount == null) return
         val cipher = try {
-            Fingerprint.cipherToOpen(context, uri)
+            Fingerprint.cipherToOpen(context, savedAccount)
         } catch (e: KeyPermanentlyInvalidatedException) {
             // A fingerprint was added or removed on the phone: the key is gone, by design.
             Fingerprint.forget(context)
             fingerprint = false
             problem = context.getString(R.string.fingerprint_changed)
-            runCatching { focus.requestFocus() }
+            runCatching { passwordFocus.requestFocus() }
             return
         } catch (e: Exception) {
             Fingerprint.forget(context)
             fingerprint = false
             problem = context.getString(R.string.fingerprint_failed, e.message ?: e.javaClass.simpleName)
-            runCatching { focus.requestFocus() }
+            runCatching { passwordFocus.requestFocus() }
             return
         }
         if (cipher == null) {
             fingerprint = false
-            runCatching { focus.requestFocus() }
+            runCatching { passwordFocus.requestFocus() }
             return
         }
+        busy = true
         problem = null
         keyboard?.hide()
-        Fingerprint.prompt(context, fingerprintTitle, name, fingerprintNegative, cipher) { read ->
+        Fingerprint.prompt(context, fingerprintTitle, savedEmail, fingerprintNegative, cipher) { read ->
             when (read) {
                 is Fingerprint.Read.Done -> {
-                    busy = true
                     scope.launch {
-                        val r = withContext(Dispatchers.IO) {
-                            val secret = runCatching { Fingerprint.open(context, read.cipher) }.getOrNull()
-                                ?: return@withContext null
-                            Session.unlock(context, uri, secret.password, secret.keyFile)
-                        }
-                        busy = false
-                        if (r == null) {
+                        val secret = runCatching { Fingerprint.open(context, read.cipher) }.getOrNull()
+                        if (secret == null) {
+                            busy = false
                             Fingerprint.forget(context)
                             fingerprint = false
                             problem = context.getString(R.string.fingerprint_changed)
-                            runCatching { focus.requestFocus() }
-                        } else {
-                            opened(r, byFingerprint = true)
+                            runCatching { passwordFocus.requestFocus() }
+                            return@launch
                         }
+                        val r = withContext(Dispatchers.IO) {
+                            Session.login(context, secret.server, secret.email, secret.password)
+                        }
+                        busy = false
+                        if (r == Session.Opened.Done) {
+                            prefs.server = secret.server
+                            prefs.email = secret.email
+                        }
+                        opened(r, byFingerprint = true)
                     }
                 }
-                Fingerprint.Read.Cancelled -> runCatching { focus.requestFocus() }
+                Fingerprint.Read.Cancelled -> {
+                    busy = false
+                    runCatching { passwordFocus.requestFocus() }
+                }
                 is Fingerprint.Read.Failed -> {
+                    busy = false
                     problem = context.getString(R.string.fingerprint_failed, read.message)
-                    runCatching { focus.requestFocus() }
+                    runCatching { passwordFocus.requestFocus() }
                 }
             }
         }
     }
 
-    LaunchedEffect(uri) {
-        val (reachable, wasInterrupted, enrolled) = withContext(Dispatchers.IO) {
-            val current = runCatching { VaultFile(context, uri).read() }.getOrNull()
-            Triple(
-                current != null,
-                VaultFile.Pending.interrupted(context, uri, current) && VaultFile.previous(context, uri) != null,
-                current != null && Fingerprint.enrolledFor(context, uri) && Fingerprint.available(context) is Fingerprint.Available.Yes,
-            )
-        }
-        interrupted = wasInterrupted
-        fingerprint = enrolled
-        // Said here, before any typing: a file whose app is gone fails the same way on every try.
-        if (!reachable) problem = context.getString(R.string.unlock_unreachable)
-        if (enrolled) unlockByFingerprint() else runCatching { focus.requestFocus() }
-    }
-
-    val pickOther = rememberVaultPicker(onOther)
-    val make = rememberFileMaker(onNew)
-    val newName = stringResource(R.string.new_vault_file_name)
-    val pickKey = rememberOnePicker { u ->
-        scope.launch {
-            val bytes = withContext(Dispatchers.IO) { runCatching { context.contentResolver.openInputStream(u)!!.use { it.readBytes() } }.getOrNull() }
-            if (bytes == null) problem = context.getString(R.string.key_file_unreadable)
-            else keyFile = VaultFile(context, u).name() to bytes
-        }
+    LaunchedEffect(savedAccount) {
+        if (fingerprint) unlockByFingerprint() else runCatching { (if (savedAccount != null) passwordFocus else serverFocus).requestFocus() }
     }
 
     Frame(
@@ -220,9 +194,31 @@ fun UnlockScreen(
         PagedColumn(Modifier.fillMaxWidth()) {
             item {
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-                    TextMMD(text = name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-                    if (visiting) TextMMD(text = stringResource(R.string.unlock_visiting), style = MaterialTheme.typography.labelSmall)
+                    TextMMD(
+                        text = stringResource(if (savedAccount != null) R.string.login_account else R.string.login_what),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Spacer(Modifier.height(12.dp))
+                    TextFieldMMD(
+                        value = server,
+                        onValueChange = { server = it; problem = null },
+                        singleLine = true,
+                        enabled = !busy,
+                        placeholder = { TextMMD(text = stringResource(R.string.login_server), style = MaterialTheme.typography.labelSmall) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                        modifier = Modifier.fillMaxWidth().focusRequester(serverFocus),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    TextFieldMMD(
+                        value = email,
+                        onValueChange = { email = it; problem = null },
+                        singleLine = true,
+                        enabled = !busy,
+                        placeholder = { TextMMD(text = stringResource(R.string.login_email), style = MaterialTheme.typography.labelSmall) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next, autoCorrectEnabled = false),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(8.dp))
                     TextFieldMMD(
                         value = password,
                         onValueChange = { password = it; problem = null },
@@ -231,100 +227,44 @@ fun UnlockScreen(
                         placeholder = { TextMMD(text = stringResource(R.string.unlock_password), style = MaterialTheme.typography.labelSmall) },
                         visualTransformation = if (shown) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done, autoCorrectEnabled = false),
-                        keyboardActions = KeyboardActions(onDone = { unlock() }),
+                        keyboardActions = KeyboardActions(onDone = { signIn() }),
                         trailingIcon = {
                             BarButton(
                                 if (shown) Icons.VisibilityOff else Icons.Visibility,
                                 stringResource(if (shown) R.string.cd_hide else R.string.cd_show),
                             ) { shown = !shown }
                         },
-                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                        modifier = Modifier.fillMaxWidth().focusRequester(passwordFocus),
                     )
-                    Spacer(Modifier.height(8.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                        TextMMD(
-                            text = keyFile?.let { stringResource(R.string.key_file_is, it.first) } ?: stringResource(R.string.key_file_add),
-                            style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.weight(1f).clickable(enabled = !busy) { if (keyFile == null) pickKey() else keyFile = null }.padding(vertical = 10.dp),
-                        )
-                    }
                     when {
-                        busy -> Say(stringResource(R.string.unlock_opening), Modifier.padding(top = 4.dp))
-                        problem != null -> Say(problem!!, Modifier.padding(top = 4.dp), bold = true)
+                        busy -> Say(stringResource(R.string.unlock_opening), Modifier.padding(top = 8.dp))
+                        problem != null -> Say(problem!!, Modifier.padding(top = 8.dp), bold = true)
                     }
-                    Spacer(Modifier.height(8.dp))
-                    FootButton(stringResource(R.string.unlock), enabled = !busy) { unlock() }
+                    Spacer(Modifier.height(12.dp))
+                    FootButton(stringResource(R.string.unlock), enabled = !busy) { signIn() }
                     if (fingerprint) {
                         Spacer(Modifier.height(10.dp))
                         FootButton(stringResource(R.string.unlock_fingerprint), enabled = !busy) { unlockByFingerprint() }
                     }
                 }
             }
-            if (interrupted) {
-                item {
-                    Column(Modifier.padding(16.dp)) {
-                        Say(stringResource(R.string.interrupted), bold = true)
-                        FootButton(stringResource(R.string.interrupted_put_back)) {
-                            scope.launch {
-                                val ok = withContext(Dispatchers.IO) {
-                                    val previous = VaultFile.previous(context, uri)
-                                    previous != null && VaultFile(context, uri).write(previous, expected = null) is VaultFile.Saved.Done
-                                }
-                                interrupted = false
-                                Notice.say(context.getString(if (ok) R.string.previous_put_back else R.string.previous_failed))
-                            }
-                        }
-                        Spacer(Modifier.height(8.dp))
-                        FootButton(stringResource(R.string.interrupted_leave)) {
-                            VaultFile.Pending.end(context)
-                            interrupted = false
-                        }
-                    }
-                }
-            }
             item { Spacer(Modifier.height(16.dp)) }
-            item { PlainRow(stringResource(R.string.unlock_other), onPress = pickOther) }
-            item { PlainRow(stringResource(R.string.start_new), onPress = { make(newName) }) }
-            if (onGenerate != null) item { PlainRow(stringResource(R.string.gen_open), onPress = onGenerate) }
-        }
-    }
-}
-
-/** A new vault's master password, typed twice. */
-@Composable
-fun CreateScreen(busy: Boolean, onCreate: (String) -> Unit, onCancel: () -> Unit) {
-    var first by remember { mutableStateOf("") }
-    var second by remember { mutableStateOf("") }
-    var problem by remember { mutableStateOf<String?>(null) }
-    val context = LocalContext.current
-    val focus = remember { FocusRequester() }
-    val again = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    androidx.activity.compose.BackHandler(onBack = onCancel)
-
-    fun go() {
-        problem = when {
-            first.length < 8 -> context.getString(R.string.create_too_short)
-            first != second -> context.getString(R.string.create_mismatch)
-            else -> null
-        }
-        if (problem == null && !busy) onCreate(first)
-    }
-
-    Frame(title = stringResource(R.string.create_title), onBack = onCancel, backIcon = Icons.Close) {
-        PagedColumn(Modifier.fillMaxWidth()) {
-            item { Say(stringResource(R.string.create_what), Modifier.padding(top = 8.dp)) }
-            item {
-                Column(Modifier.padding(16.dp)) {
-                    PasswordField(first, { first = it; problem = null }, stringResource(R.string.create_password), ImeAction.Next, Modifier.focusRequester(focus), next = again) {}
-                    Spacer(Modifier.height(12.dp))
-                    PasswordField(second, { second = it; problem = null }, stringResource(R.string.create_again), ImeAction.Done, Modifier.focusRequester(again)) { go() }
-                    problem?.let { Say(it, bold = true) }
-                    if (busy) Say(stringResource(R.string.create_making))
-                    Spacer(Modifier.height(12.dp))
-                    FootButton(stringResource(R.string.create_go), enabled = !busy) { go() }
+            if (savedAccount != null) {
+                item {
+                    PlainRow(stringResource(R.string.login_forget), onPress = {
+                        Session.lock()
+                        Fingerprint.forget(context)
+                        prefs.server = null
+                        prefs.email = null
+                        server = ""
+                        email = ""
+                        password = ""
+                        fingerprint = false
+                        problem = null
+                    })
                 }
             }
+            if (onGenerate != null) item { PlainRow(stringResource(R.string.gen_open), onPress = onGenerate) }
         }
     }
 }
@@ -357,19 +297,19 @@ internal fun PasswordField(
 }
 
 /**
- * Fingerprint unlock turned on for [uri], with the vault open: the master password (and key
- * file) go behind a fresh key-store key, after one reading at the phone's fingerprint sheet.
+ * Fingerprint unlock turned on for [account], with the vault open: the server, email and master
+ * password go behind a fresh key-store key, after one reading at the phone's fingerprint sheet.
  * [onDone] hears whether it is on now. Anything short of a full success leaves it off.
  */
-internal fun enrolFingerprint(context: Context, uri: Uri, title: String, subtitle: String?, onDone: (Boolean) -> Unit) {
+internal fun enrolFingerprint(context: Context, account: String, title: String, subtitle: String?, onDone: (Boolean) -> Unit) {
     val secret = Session.secret()
     if (secret == null) {
-        Notice.say(context.getString(R.string.fingerprint_cannot, "the vault is locked"))
+        Notice.say(context.getString(R.string.fingerprint_cannot, "the account is locked"))
         onDone(false)
         return
     }
     val cipher = try {
-        Fingerprint.cipherToEnrol(uri)
+        Fingerprint.cipherToEnrol(account)
     } catch (e: Exception) {
         Fingerprint.forget(context)
         Notice.say(context.getString(R.string.fingerprint_cannot, e.message ?: e.javaClass.simpleName))
@@ -381,7 +321,7 @@ internal fun enrolFingerprint(context: Context, uri: Uri, title: String, subtitl
     Fingerprint.prompt(context, title, subtitle, context.getString(R.string.fingerprint_not_now), cipher) { read ->
         when (read) {
             is Fingerprint.Read.Done -> {
-                val failed = runCatching { Fingerprint.enrol(context, uri, read.cipher, secret) }.exceptionOrNull()
+                val failed = runCatching { Fingerprint.enrol(context, account, read.cipher, secret) }.exceptionOrNull()
                 if (failed == null) {
                     Notice.say(context.getString(R.string.fingerprint_on))
                     onDone(true)

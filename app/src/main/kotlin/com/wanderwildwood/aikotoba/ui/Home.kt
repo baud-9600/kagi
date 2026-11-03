@@ -68,8 +68,6 @@ fun HomeScreen(
     onEntry: (UUID) -> Unit,
     onNewEntry: () -> Unit,
     onNewCode: () -> Unit,
-    onRetrySave: () -> Unit,
-    onSaveTo: (android.net.Uri) -> Unit,
     onSettings: () -> Unit,
 ) {
     var codes by remember { mutableStateOf(prefs.showCodes) }
@@ -107,26 +105,6 @@ fun HomeScreen(
             }
         },
     ) {
-        val saveTo = rememberFileMaker(onSaveTo)
-        // A vault that came read-only (a server's file through Files) says so from the start,
-        // and offers where its changes can go, rather than failing at the first save.
-        if (!open.writable || open.unsaved) {
-            TextMMD(
-                text = stringResource(
-                    when {
-                        !open.writable && open.unsaved -> R.string.unsaved_read_only
-                        !open.writable -> R.string.read_only_strip
-                        else -> R.string.unsaved_retry
-                    },
-                ),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.fillMaxWidth()
-                    .clickable { if (open.writable) onRetrySave() else saveTo(open.name.ifBlank { "Passwords.kdbx" }) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-            )
-            HorizontalDividerMMD()
-        }
         StoneTabs(listOf(stringResource(R.string.home_codes), stringResource(R.string.home_all)), if (codes) 0 else 1, { codes = it == 0; prefs.showCodes = codes })
         // Under the tabs, a line that stays while the list scrolls: the seconds until the codes
         // change, in view from the foot of a long list too, and the magnifier, which opens the

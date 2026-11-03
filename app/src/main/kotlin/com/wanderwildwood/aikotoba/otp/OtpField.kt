@@ -11,7 +11,7 @@ import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * A sign-in's second step, as one entry of a KeePass file carries it.
+ * A sign-in's second step, as a Bitwarden item carries it in `login.totp`.
  *
  * [steam] is Steam Guard's five-letter code, which shares TOTP's clock and HMAC-SHA1 and
  * differs only in how the number is written out.
@@ -21,32 +21,20 @@ data class OtpSpec(val account: OtpAccount, val steam: Boolean = false) {
     val isCounter: Boolean get() = account.type == OtpType.HOTP
 }
 
-/**
- * Reading and writing the field KeePassXC and KeePassDX keep a code in.
- *
- * The current form is one field, `otp`, holding an `otpauth://` link. Older KeePassXC files
- * (before 2.6) split it into `TOTP Seed` and `TOTP Settings` ("30;6", or "30;S" for Steam); those
- * are read, and the next save of that entry writes `otp` instead, as KeePassXC itself does.
- */
+/** Reading and writing the second step in the field Bitwarden keeps it in. */
 object OtpField {
 
-    const val KEY = "otp"
-    const val LEGACY_SEED = "TOTP Seed"
-    const val LEGACY_SETTINGS = "TOTP Settings"
-
-    /** The code an entry carries, from whichever field it is in, or null for none or unreadable. */
-    fun read(fields: Map<String, String>): OtpSpec? {
-        fields[KEY]?.trim()?.takeIf { it.isNotEmpty() }?.let { return parse(it) }
-        val seed = fields[LEGACY_SEED]?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        if (OtpUri.isOtpAuth(seed)) return parse(seed)
-        val secret = seed.replace(" ", "").uppercase()
+    /**
+     * The code an item carries. Bitwarden keeps either an `otpauth://` link or the bare base32
+     * secret; both are read, and a bare secret is given the entry's name and user name.
+     */
+    fun fromBitwarden(raw: String, issuer: String, account: String): OtpSpec? {
+        val value = raw.trim()
+        if (value.isEmpty()) return null
+        if (OtpUri.isOtpAuth(value)) return parse(value)
+        val secret = value.replace(" ", "").uppercase()
         if (!Base32.isValid(secret)) return null
-        val settings = fields[LEGACY_SETTINGS]?.split(';').orEmpty()
-        val period = settings.getOrNull(0)?.trim()?.toIntOrNull()?.takeIf { it > 0 } ?: 30
-        val size = settings.getOrNull(1)?.trim().orEmpty()
-        val steam = size.equals("S", ignoreCase = true)
-        val digits = if (steam) 5 else size.toIntOrNull()?.takeIf { it in 1..9 } ?: 6
-        return OtpSpec(OtpAccount(issuer = "", name = "", secret = secret, digits = digits, period = period), steam)
+        return OtpSpec(OtpAccount(issuer = issuer, name = account, secret = secret))
     }
 
     /** One `otpauth://` link, or null when it is not one this can make codes from. */
@@ -56,7 +44,7 @@ object OtpField {
         OtpSpec(if (steam) account.copy(digits = 5) else account, steam)
     }.getOrNull()
 
-    /** The link to keep in an entry's `otp` field. Steam's is marked the way KeePassXC marks it. */
+    /** The link to keep in an item's `login.totp`. Steam's is marked the way KeePassXC marks it. */
     fun link(spec: OtpSpec): String {
         val base = OtpUri.build(spec.account)
         return if (spec.steam) "$base&encoder=steam" else base

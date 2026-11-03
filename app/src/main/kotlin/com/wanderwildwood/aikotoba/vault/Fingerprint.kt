@@ -3,7 +3,6 @@ package com.wanderwildwood.aikotoba.vault
 import android.content.Context
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
-import android.net.Uri
 import android.os.CancellationSignal
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
@@ -21,14 +20,14 @@ import javax.crypto.spec.GCMParameterSpec
 /**
  * Opening the vault with the phone's fingerprint sensor instead of typing the master password.
  *
- * The way KeePassDX and KeePassXC's companions do it: the master password (and the key file,
- * if the vault needs one) is encrypted with a key that lives in the phone's hardware key
- * store and never leaves it. That key is made so that it can only be used right after a
+ * The way Bitwarden's own clients do it: the master password is encrypted with a key that
+ * lives in the phone's hardware key store and never leaves it, together with the server and
+ * email it belongs to. That key is made so that it can only be used right after a
  * fingerprint the phone already knows has been read (`setUserAuthenticationRequired`, strong
  * biometrics only, a fresh reading for every use), and the phone destroys it the moment a
  * fingerprint is added or removed (`setInvalidatedByBiometricEnrollment`). What this app keeps
  * on disk is the ciphertext and the random IV, in the no-backup directory, tied to the one
- * vault file it was made for. Nothing that could open the vault is stored in the clear, and
+ * account it was made for. Nothing that could open the vault is stored in the clear, and
  * nothing here is of use on another phone or to anyone without a registered finger.
  *
  * It is off until Settings turns it on, with the vault open and one fingerprint reading to
@@ -39,10 +38,10 @@ object Fingerprint {
 
     private const val ALIAS = "fingerprint"
     private const val FILE = "fingerprint"
-    private const val VERSION = 1
+    private const val VERSION = 2
 
-    /** The password and key file that open the vault, held for as long as the caller needs them. */
-    class Secret(val password: String, val keyFile: ByteArray?)
+    /** The server, email and master password that open the account, for as long as the caller needs them. */
+    class Secret(val server: String, val email: String, val password: String)
 
     sealed class Available {
         object Yes : Available()
@@ -64,11 +63,11 @@ object Fingerprint {
         }
     }
 
-    /** True when a fingerprint unlock has been set up, and for this vault file. */
-    fun enrolledFor(context: Context, uri: Uri): Boolean {
+    /** True when a fingerprint unlock has been set up, and for this account. */
+    fun enrolledFor(context: Context, account: String): Boolean {
         val f = file(context)
         if (!f.isFile) return false
-        return runCatching { DataInputStream(f.inputStream()).use { readHeader(it).first } == uri.toString() }.getOrDefault(false)
+        return runCatching { DataInputStream(f.inputStream()).use { readHeader(it).first } == account }.getOrDefault(false)
     }
 
     /** Off: the key is gone from the key store and the ciphertext from the disk. */
@@ -78,11 +77,11 @@ object Fingerprint {
     }
 
     /**
-     * A cipher ready to encrypt for [uri], to be shown to the sensor. The key is made fresh each
-     * time this is turned on, so a stale one (from a vault closed long ago) is never reused.
+     * A cipher ready to encrypt for [account], to be shown to the sensor. The key is made fresh
+     * each time this is turned on, so a stale one (from an account closed long ago) is never reused.
      * Throws when the phone will not make such a key (no fingerprint registered, no hardware).
      */
-    fun cipherToEnrol(uri: Uri): Cipher {
+    fun cipherToEnrol(account: String): Cipher {
         val ks = keyStore()
         ks.deleteEntry(ALIAS)
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
@@ -103,18 +102,20 @@ object Fingerprint {
         return Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, key) }
     }
 
-    /** After the sensor has unlocked [cipher]: the secret encrypted and written, with the IV, for [uri]. */
-    fun enrol(context: Context, uri: Uri, cipher: Cipher, secret: Secret) {
-        // The vault's address is bound into the ciphertext, so what was kept for one file never
-        // opens as another's. It goes in only now: before the fingerprint has authorised the
-        // operation, the key store refuses even this, and the cipher says so only at the end.
-        cipher.updateAAD(uri.toString().toByteArray())
+    /** After the sensor has unlocked [cipher]: the secret encrypted and written, with the IV, for [account]. */
+    fun enrol(context: Context, account: String, cipher: Cipher, secret: Secret) {
+        // The account is bound into the ciphertext, so what was kept for one never opens as
+        // another's. It goes in only now: before the fingerprint has authorised the operation,
+        // the key store refuses even this, and the cipher says so only at the end.
+        cipher.updateAAD(account.toByteArray())
         val plain = ByteArrayOutputStream().also { out ->
             DataOutputStream(out).apply {
+                val server = secret.server.toByteArray()
+                val email = secret.email.toByteArray()
                 val password = secret.password.toByteArray()
-                writeInt(password.size)
-                write(password)
-                write(secret.keyFile ?: ByteArray(0))
+                writeInt(server.size); write(server)
+                writeInt(email.size); write(email)
+                writeInt(password.size); write(password)
                 flush()
             }
         }.toByteArray()
@@ -124,7 +125,7 @@ object Fingerprint {
         val tmp = File(f.parentFile, "$FILE.tmp")
         DataOutputStream(tmp.outputStream()).use { out ->
             out.writeInt(VERSION)
-            out.writeUTF(uri.toString())
+            out.writeUTF(account)
             out.writeInt(cipher.iv.size)
             out.write(cipher.iv)
             out.writeInt(sealed.size)
@@ -138,33 +139,32 @@ object Fingerprint {
     }
 
     /**
-     * A cipher ready to decrypt what was kept for [uri], to be shown to the sensor. Null when
-     * nothing is kept for this vault. Throws [KeyPermanentlyInvalidatedException] when the
+     * A cipher ready to decrypt what was kept for [account], to be shown to the sensor. Null when
+     * nothing is kept for this account. Throws [KeyPermanentlyInvalidatedException] when the
      * phone's fingerprints have changed since: the key is gone and so is the way in, until the
      * password is typed once and this is turned on again.
      */
-    fun cipherToOpen(context: Context, uri: Uri): Cipher? {
+    fun cipherToOpen(context: Context, account: String): Cipher? {
         val f = file(context)
         if (!f.isFile) return null
-        val (forUri, iv) = DataInputStream(f.inputStream()).use { readHeader(it) }
-        if (forUri != uri.toString()) return null
+        val (forAccount, iv) = DataInputStream(f.inputStream()).use { readHeader(it) }
+        if (forAccount != account) return null
         val key = keyStore().getKey(ALIAS, null) as? SecretKey ?: throw KeyPermanentlyInvalidatedException()
         return Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, iv)) }
     }
 
     /** After the sensor has unlocked [cipher]: the secret it was keeping. A wrong vault, or a tampered file, fails the GCM check. */
     fun open(context: Context, cipher: Cipher): Secret {
-        val (forUri, sealed) = DataInputStream(file(context).inputStream()).use { input ->
-            val (forUri, _) = readHeader(input)
-            forUri to ByteArray(input.readInt()).also { input.readFully(it) }
+        val (forAccount, sealed) = DataInputStream(file(context).inputStream()).use { input ->
+            val (forAccount, _) = readHeader(input)
+            forAccount to ByteArray(input.readInt()).also { input.readFully(it) }
         }
-        cipher.updateAAD(forUri.toByteArray())
+        cipher.updateAAD(forAccount.toByteArray())
         val plain = cipher.doFinal(sealed)
         try {
             val input = DataInputStream(plain.inputStream())
-            val password = ByteArray(input.readInt()).also { input.readFully(it) }
-            val rest = input.readBytes()
-            return Secret(String(password), rest.takeIf { it.isNotEmpty() })
+            fun text(): String = ByteArray(input.readInt()).also { input.readFully(it) }.toString(Charsets.UTF_8)
+            return Secret(text(), text(), text())
         } finally {
             plain.fill(0)
         }
@@ -224,12 +224,12 @@ object Fingerprint {
     /** In the no-backup directory: it is of no use anywhere but this phone, and should not travel. */
     private fun file(context: Context): File = File(context.noBackupFilesDir, FILE)
 
-    /** The vault's address and the IV; the stream is left at the ciphertext. */
+    /** The account and the IV; the stream is left at the ciphertext. */
     private fun readHeader(input: DataInputStream): Pair<String, ByteArray> {
         val version = input.readInt()
         if (version != VERSION) throw java.io.IOException("unknown version $version")
-        val uri = input.readUTF()
+        val account = input.readUTF()
         val iv = ByteArray(input.readInt()).also { input.readFully(it) }
-        return uri to iv
+        return account to iv
     }
 }

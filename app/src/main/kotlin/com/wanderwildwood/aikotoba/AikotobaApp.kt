@@ -11,13 +11,13 @@ import android.os.SystemClock
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.wanderwildwood.aikotoba.vault.NativeKdf
+import com.wanderwildwood.aikotoba.vault.Argon2
 import com.wanderwildwood.aikotoba.vault.Session
 
 class AikotobaApp : Application() {
     override fun onCreate() {
         super.onCreate()
-        NativeKdf.installForKauth()
+        Argon2.installForKauth()
         Locker.start(this)
     }
 }

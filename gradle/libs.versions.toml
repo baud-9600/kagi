@@ -11,11 +11,7 @@ androidx-lifecycle = "2.10.0"
 androidx-compose = "1.9.5"
 androidx-material3 = "1.4.0"
 
-# KeePass (KDBX) reading and writing.
-kotpass = "0.13.0"
-# kotpass uses okio internally and hands its ByteStrings out in the header parameters.
-okio = "3.15.0"
-# The reference Argon2 in C, for opening a vault in seconds rather than tens of them.
+# The reference Argon2 in C, for opening a Bitwarden account in seconds rather than tens of seconds.
 argon2kt = "1.6.0"
 # Reading QR codes out of pictures.
 zxing = "3.5.3"
@@ -39,8 +35,6 @@ compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview"
 
 mmd = { module = "com.mudita:MMD", version.ref = "mmd" }
 
-kotpass = { module = "app.keemobile:kotpass", version.ref = "kotpass" }
-okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 argon2kt = { module = "com.lambdapioneer.argon2kt:argon2kt", version.ref = "argon2kt" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
