@@ -81,6 +81,8 @@ object BitwardenCrypto {
 
     fun encrypt(plain: String, key: SymmetricKey): String = base64Encrypt(plain.toByteArray(Charsets.UTF_8), key)
 
+    fun encryptRaw(plain: ByteArray, key: SymmetricKey): String = base64Encrypt(plain, key)
+
     fun decrypt(enc: String?, key: SymmetricKey): String =
         decryptRaw(enc, key).toString(Charsets.UTF_8)
 

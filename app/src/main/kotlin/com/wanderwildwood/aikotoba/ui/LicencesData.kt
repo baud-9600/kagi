@@ -9,12 +9,11 @@ const val SOURCE_URL = "https://github.com/wanderwildwood/aikotoba"
 
 /** What the APK carries that is not this app's own code, and the licence each project declares. */
 val LICENCE_COMPONENTS: List<LicenceComponent> = listOf(
-    LicenceComponent("kotpass", "the keemobile authors", "MIT", "https://github.com/keemobile/kotpass"),
     LicenceComponent("Argon2Kt", "Lambda Pioneer", "MIT", "https://github.com/lambdapioneer/argon2kt"),
     LicenceComponent("Argon2 reference implementation", "the Password Hashing Competition authors", "CC0-1.0 or Apache-2.0", "https://github.com/P-H-C/phc-winner-argon2"),
     LicenceComponent("Calm QR (the scanner)", "Jacob Moss", "Apache-2.0", "https://github.com/jacobrmoss/calm-qr"),
     LicenceComponent("ZXing", "the ZXing authors", "Apache-2.0", "https://github.com/zxing/zxing"),
-    LicenceComponent("CameraX and Okio", "Google and Square", "Apache-2.0", "https://developer.android.com/jetpack/androidx/releases/camera"),
+    LicenceComponent("CameraX", "Google", "Apache-2.0", "https://developer.android.com/jetpack/androidx/releases/camera"),
     LicenceComponent("EFF large word list for passphrases", "Electronic Frontier Foundation", "CC-BY-3.0", "https://www.eff.org/dice"),
     LicenceComponent("kAuth (codes and imports)", "Ondrej Kolonicny (OK1CDJ)", "GPL-3.0-or-later", "https://github.com/ok1cdj/kAuth"),
     LicenceComponent("Mudita Mindful Design (MMD)", "Mudita", "Apache-2.0", "https://github.com/mudita/MMD"),

@@ -1,18 +1,40 @@
 package com.wanderwildwood.aikotoba
 
 import android.content.Context
-import android.net.Uri
 
 /**
- * What the app remembers between opens: which file is the vault and how it likes to be shown.
+ * What the app remembers between opens: which account is the vault and how it likes to be shown.
  * No password, no key, nothing from inside the vault.
  */
 class Prefs(context: Context) {
     private val p = context.applicationContext.getSharedPreferences("prefs", Context.MODE_PRIVATE)
 
-    var vault: Uri?
-        get() = p.getString("vault", null)?.let(Uri::parse)
-        set(value) { p.edit().putString("vault", value?.toString()).apply() }
+    var server: String?
+        get() = p.getString("server", null)
+        set(value) { p.edit().putString("server", value).apply() }
+
+    var email: String?
+        get() = p.getString("email", null)
+        set(value) { p.edit().putString("email", value).apply() }
+
+    /** The account a fingerprint unlock was set up for, or null when there is no account. */
+    val accountKey: String?
+        get() {
+            val server = server ?: return null
+            val email = email ?: return null
+            return com.wanderwildwood.aikotoba.vault.Session.accountKey(server, email)
+        }
+
+    /** This installation's name to the server, made once. */
+    var deviceId: String
+        get() {
+            val existing = p.getString("deviceId", null)
+            if (existing != null) return existing
+            val made = java.util.UUID.randomUUID().toString()
+            p.edit().putString("deviceId", made).apply()
+            return made
+        }
+        set(value) { p.edit().putString("deviceId", value).apply() }
 
     /** Minutes away from the app before it locks itself; 0 locks on leaving. */
     var lockMinutes: Int

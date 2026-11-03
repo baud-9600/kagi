@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No internet permission, and none will be added: the vault never leaves the phone
-         through this app. The alarm empties the clipboard thirty seconds after a copy, should
-         the app have been closed in between; the camera is the QR scanner's, asked for the
-         first time a code is scanned. The fingerprint sensor opens the vault when Settings says
-         so, through the phone's own fingerprint sheet; the app never sees the fingerprint. -->
+    <!-- The internet is how the vault is reached: the account lives on the Bitwarden or
+         Vaultwarden server the person names, and only encrypted data goes over it. The alarm
+         empties the clipboard thirty seconds after a copy, should the app have been closed in
+         between; the camera is the QR scanner's, asked for the first time a code is scanned.
+         The fingerprint sensor opens the account when Settings says so, through the phone's own
+         fingerprint sheet; the app never sees the fingerprint. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -60,26 +62,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
-            <!-- A KeePass file opened from Files or another app. KeePass files have no type of
-                 their own on Android, so they are known by the name's ending. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:host="*" />
-                <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.kdbx" />
-                <data android:pathPattern=".*\\..*\\.kdbx" />
-                <data android:pathPattern=".*\\..*\\..*\\.kdbx" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:scheme="content" />
-                <data android:mimeType="application/x-keepass2" />
             </intent-filter>
 
             <!-- A sign-in's link to set up a code, pressed in a browser or a message. -->

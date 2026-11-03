@@ -86,7 +86,7 @@ android {
     }
 
     packaging {
-        // kotpass carries no resources of its own that matter; the native Argon2 does.
+        // The native Argon2 keeps its own notice; nothing else brings resources worth keeping.
         resources.excludes += setOf("META-INF/versions/**", "META-INF/*.kotlin_module")
     }
 
@@ -115,8 +115,6 @@ dependencies {
 
     implementation(libs.mmd)
 
-    implementation(libs.kotpass)
-    implementation(libs.okio)
     // Argon2Kt names AppCompat as a runtime dependency and never uses it.
     implementation(libs.argon2kt) { exclude(group = "androidx.appcompat") }
     implementation(libs.zxing.core)

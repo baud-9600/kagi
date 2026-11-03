@@ -12,8 +12,12 @@ import org.junit.jupiter.api.Test
 class OtpFieldTest {
 
     @Test
-    fun `reads KeePassXC's otp field`() {
-        val spec = OtpField.read(mapOf("otp" to "otpauth://totp/River%20Bank:tomas.reyes?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=River%20Bank&period=60&digits=8&algorithm=SHA256"))
+    fun `reads an otpauth link from Bitwarden's totp field`() {
+        val spec = OtpField.fromBitwarden(
+            "otpauth://totp/River%20Bank:tomas.reyes?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=River%20Bank&period=60&digits=8&algorithm=SHA256",
+            "River Bank",
+            "tomas.reyes",
+        )
         assertNotNull(spec)
         assertEquals(60, spec!!.period)
         assertEquals(8, spec.account.digits)
@@ -23,18 +27,20 @@ class OtpFieldTest {
     }
 
     @Test
-    fun `reads the fields KeePassXC wrote before 2_6`() {
-        val spec = OtpField.read(mapOf("TOTP Seed" to "KRUGS4ZANFZSAYJAONSWG4TFOQ", "TOTP Settings" to "45;8"))!!
-        assertEquals(45, spec.period)
-        assertEquals(8, spec.account.digits)
-        val steam = OtpField.read(mapOf("TOTP Seed" to "KRUGS4ZANFZSAYJAONSWG4TFOQ", "TOTP Settings" to "30;S"))!!
-        assertTrue(steam.steam)
+    fun `reads a bare secret, with the item's names as the issuer and account`() {
+        val spec = OtpField.fromBitwarden("KRUGS4ZANFZSAYJAONSWG4TFOQ", "Steam", "ada")!!
+        assertEquals(30, spec.period)
+        assertEquals(6, spec.account.digits)
+        assertEquals("Steam", spec.account.issuer)
+        assertEquals("ada", spec.account.name)
+        // The same secret, written as a link, gives the same codes.
+        assertEquals(OtpField.code(spec, 1_700_000_000_000L), OtpField.code(OtpField.parse(OtpField.link(spec))!!, 1_700_000_000_000L))
     }
 
     @Test
     fun `no field or a broken one reads as none`() {
-        assertNull(OtpField.read(mapOf("Title" to "x")))
-        assertNull(OtpField.read(mapOf("otp" to "otpauth://totp/x?secret=not!base32")))
+        assertNull(OtpField.fromBitwarden("", "x", "y"))
+        assertNull(OtpField.fromBitwarden("not!base32", "x", "y"))
     }
 
     @Test
@@ -55,7 +61,7 @@ class OtpFieldTest {
     }
 
     @Test
-    fun `Steam codes match KeePassXC's test values`() {
+    fun `Steam codes match the published test values`() {
         val spec = OtpField.parse("otpauth://totp/Steam:x?secret=63BEDWCQZKTQWPESARIERL5DTTQFCJTK&issuer=Steam&encoder=steam")!!
         assertTrue(spec.steam)
         assertEquals(5, spec.account.digits)
@@ -64,7 +70,7 @@ class OtpFieldTest {
     }
 
     @Test
-    fun `link round-trips, Steam marked as KeePassXC marks it`() {
+    fun `link round-trips, Steam marked as Bitwarden keeps it`() {
         val spec = OtpField.parse("otpauth://totp/Steam:x?secret=63BEDWCQZKTQWPESARIERL5DTTQFCJTK&issuer=Steam&encoder=steam")!!
         val again = OtpField.parse(OtpField.link(spec))!!
         assertTrue(again.steam)

@@ -25,8 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
-import app.keemobile.kotpass.database.modifiers.modifyEntry
-import app.keemobile.kotpass.models.EntryValue
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.switcher.SwitchMMD
 import com.mudita.mmd.components.text.TextMMD
@@ -39,12 +37,10 @@ import com.wanderwildwood.aikotoba.ui.Frame
 import com.wanderwildwood.aikotoba.ui.Icons
 import com.wanderwildwood.aikotoba.ui.PlainRow
 import com.wanderwildwood.aikotoba.ui.Say
-import com.wanderwildwood.aikotoba.ui.StartScreen
 import com.wanderwildwood.aikotoba.ui.UnlockScreen
 import com.wanderwildwood.aikotoba.ui.monochrome
 import com.wanderwildwood.aikotoba.vault.Item
 import com.wanderwildwood.aikotoba.vault.Session
-import com.wanderwildwood.aikotoba.vault.Vault
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -77,12 +73,11 @@ class FillActivity : ComponentActivity() {
             ThemeMMD(colorScheme = monochrome) {
                 val open by Session.state.collectAsState()
                 val prefs = remember { Prefs(this) }
-                var target by remember { mutableStateOf(prefs.vault) }
                 val vault = open
-                when {
-                    vault != null -> Pick(vault, fields, site, site ?: appName, prefs) { item -> fill(item, fields, site, prefs) }
-                    target == null -> StartScreen(onOpened = { prefs.vault = it; target = it }, onNew = {}, onAbout = null)
-                    else -> UnlockScreen(uri = target!!, visiting = false, onOther = { prefs.vault = it; target = it }, onNew = {}, onAbout = null)
+                if (vault != null) {
+                    Pick(vault, fields, site, site ?: appName, prefs) { item -> fill(item, fields, site, prefs) }
+                } else {
+                    UnlockScreen(prefs = prefs, onLoggedIn = {}, onAbout = null)
                 }
             }
             }
@@ -91,19 +86,13 @@ class FillActivity : ComponentActivity() {
 
     private fun fill(item: Item, fields: Fields, site: String?, prefs: Prefs) {
         val open = Session.open ?: return
-        val dataset = FillService.dataset(this, item, Vault.password(open.db, item.uuid), fields)
+        val dataset = FillService.dataset(this, item, open.vault.password(item.uuid), fields)
         setResult(RESULT_OK, Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, dataset))
         // An app (not a web page) the entry did not name yet: name it, so it is offered there next time.
-        if (prefs.rememberForApp && site == null && !Match.matches(item, fields.packageName, null) && open.writable) {
-            val context = applicationContext
+        if (prefs.rememberForApp && site == null && !Match.matches(item, fields.packageName, null)) {
             val claim = Match.claim(fields.packageName)
             background.launch {
-                Session.save(context) { db ->
-                    val entry = Vault.find(db, item.uuid) ?: return@save db
-                    // KeePassXC reads KP2A_URL fields as further addresses of an entry.
-                    val key = (0..99).map { if (it == 0) "KP2A_URL" else "KP2A_URL_$it" }.first { it !in entry.fields }
-                    db.modifyEntry(item.uuid) { copy(fields = this.fields + (key to EntryValue.Plain(claim))) }
-                }
+                Session.save { vault -> vault.addUri(item.uuid, claim) }
             }
         }
         finish()
@@ -120,7 +109,7 @@ private fun Pick(open: Session.Open, fields: Fields, site: String?, asking: Stri
     var query by remember { mutableStateOf("") }
     var rememberApp by remember { mutableStateOf(prefs.rememberForApp) }
     val q = query.trim()
-    val (matching, rest) = open.items.partition { Match.matches(it, fields.packageName, site) }
+    val (matching, rest) = open.vault.items.partition { Match.matches(it, fields.packageName, site) }
     val shown = (matching + rest).filter { q.isEmpty() || it.title.contains(q, true) || it.username.contains(q, true) || it.url.contains(q, true) }
     Frame(title = stringResource(R.string.fill_title, asking)) {
         TextFieldMMD(

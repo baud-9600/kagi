@@ -18,11 +18,12 @@ object Match {
 
     fun matches(item: Item, packageName: String?, webDomain: String?): Boolean {
         val addresses = buildList {
+            addAll(item.uris)
             add(item.url)
             item.extra.forEach { (key, value) ->
                 if (key.startsWith("KP2A_URL", ignoreCase = true) || key.startsWith("AndroidApp", ignoreCase = true)) add(value)
             }
-        }.map { it.trim() }.filter { it.isNotEmpty() }
+        }.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
 
         if (webDomain != null && webDomain.isNotBlank()) {
             val domain = host(webDomain) ?: return false

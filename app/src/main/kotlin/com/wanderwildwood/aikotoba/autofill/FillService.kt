@@ -16,7 +16,6 @@ import android.widget.RemoteViews
 import com.wanderwildwood.aikotoba.R
 import com.wanderwildwood.aikotoba.vault.Item
 import com.wanderwildwood.aikotoba.vault.Session
-import com.wanderwildwood.aikotoba.vault.Vault
 
 /**
  * Filling sign-ins in other apps.
@@ -49,7 +48,7 @@ class FillService : AutofillService() {
             open.items
                 .filter { Match.matches(it, fields.packageName, fields.site(this)) }
                 .take(MAX_OFFERED)
-                .forEach { item -> response.addDataset(dataset(this, item, Vault.password(open.db, item.uuid), fields)) }
+                .forEach { item -> response.addDataset(dataset(this, item, open.vault.password(item.uuid), fields)) }
         }
         response.addDataset(searchDataset(this, fields, locked = open == null))
         callback.onSuccess(response.build())
