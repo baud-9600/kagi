@@ -115,7 +115,7 @@ A release build needs a keystore at `signing/signing.keystore` with a matching
 `signing/signing.properties`. There is no fallback key in this repository: without one, a
 release build comes out unsigned rather than wrongly signed.
 
-The local debug build installs as `de.asdfghasdfgh`. A debug build also permits plain HTTP, so a
+The local debug build installs as `de.asdfghasdfgh.aikotoba`. A debug build also permits plain HTTP, so a
 Vaultwarden on the local network can be tried before it has a certificate; release builds require
 HTTPS.
 
