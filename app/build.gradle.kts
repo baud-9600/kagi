@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.wanderwildwood.aikotoba"
+    namespace = "de.asdfghasdfgh.aikotoba"
     compileSdk = 36
 
     defaultConfig {
