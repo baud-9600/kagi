@@ -16,9 +16,9 @@ android {
         minSdk = 31
         targetSdk = 31
         // versionCode packs the release tag: major * 10_000_000 + minor * 10_000 + patch.
-        // v0.2.0 -> 20000.
-        versionCode = 20_000
-        versionName = "0.2.0"
+        // v0.1.0 -> 10000.
+        versionCode = 10_000
+        versionName = "0.1.0"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
