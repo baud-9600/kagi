@@ -121,14 +121,14 @@ HTTPS.
 
 ## Getting it, and keeping it
 
-Download <https://github.com/wanderwildwood/aikotoba/releases/latest/download/aikotoba.apk> and
+Download <https://github.com/baud-9600/aikotoba/releases/latest/download/aikotoba.apk> and
 sideload it. That address always points at the newest release, and every release publishes a
 `.sha256` beside the APK if you would rather check than trust.
 
 For updates without doing this by hand, add this repository to
 [Obtainium](https://github.com/ImranR98/Obtainium):
 
-    https://github.com/wanderwildwood/aikotoba
+    https://github.com/baud-9600/aikotoba
 
 ## Whose work is inside
 
