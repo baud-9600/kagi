@@ -90,7 +90,7 @@ class Cipher(
     }
 
     /** What to PUT or POST: every part this app knows, plus the parts it only carries. */
-    fun body(): Map<String, Any?> {
+    fun body(userId: String): Map<String, Any?> {
         val oldLogin = BitwardenClient.map(raw["login"]).orEmpty()
         val login = LinkedHashMap<String, Any?>()
         login["username"] = encOrNull(username)
@@ -109,6 +109,9 @@ class Cipher(
         body["favorite"] = favorite
         body["reprompt"] = reprompt
         body["organizationId"] = raw["organizationId"]
+        // Newer Vaultwarden requires the acting user's id here; without it the
+        // JSON guard rejects the cipher with "missing field `encryptedFor`".
+        body["encryptedFor"] = userId
         body["key"] = keyEnc
         body["login"] = login
         body["fields"] = fields.map {
@@ -210,6 +213,8 @@ class Vault(
     val userKey: BitwardenCrypto.SymmetricKey,
     val ciphers: List<Cipher>,
     val folders: Map<String, String>,
+    /** The account's user id, sent as `encryptedFor` on every cipher write. */
+    val userId: String,
 ) {
 
     val items: List<Item> by lazy {
@@ -241,28 +246,28 @@ class Vault(
             fields = mutableListOf(),
         )
         applyDraft(cipher, draft)
-        val answer = client.createCipher(cipher.body())
+        val answer = client.createCipher(cipher.body(userId))
         val id = BitwardenClient.string(answer, "id") ?: throw BitwardenClient.Failure(0, "", "the server did not name the new item")
         val made = Cipher.fromSync(answer, userKey) ?: run {
             cipher.serverId = id
             cipher.uuid = runCatching { UUID.fromString(id) }.getOrElse { UUID.nameUUIDFromBytes(id.toByteArray()) }
             cipher
         }
-        return Vault(client, userKey, ciphers + made, folders)
+        return Vault(client, userKey, ciphers + made, folders, userId)
     }
 
     fun update(uuid: UUID, draft: Draft): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
         val changed = current.copyForChange()
         applyDraft(changed, draft)
-        client.updateCipher(current.serverId, changed.body())
+        client.updateCipher(current.serverId, changed.body(userId))
         return replace(changed)
     }
 
     fun setOtp(uuid: UUID, link: String): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
         val changed = current.copyForChange().also { it.totp = link }
-        client.updateCipher(current.serverId, changed.body())
+        client.updateCipher(current.serverId, changed.body(userId))
         return replace(changed)
     }
 
@@ -270,17 +275,17 @@ class Vault(
     fun addUri(uuid: UUID, address: String): Vault {
         val current = cipher(uuid) ?: throw BitwardenClient.Failure(0, "", "the item is no longer in the vault")
         val changed = current.copyForChange().also { it.addUri(address) }
-        client.updateCipher(current.serverId, changed.body())
+        client.updateCipher(current.serverId, changed.body(userId))
         return replace(changed)
     }
 
     private fun replace(changed: Cipher): Vault =
-        Vault(client, userKey, ciphers.map { if (it.uuid == changed.uuid) changed else it }, folders)
+        Vault(client, userKey, ciphers.map { if (it.uuid == changed.uuid) changed else it }, folders, userId)
 
     fun delete(uuid: UUID): Vault {
         val current = cipher(uuid) ?: return this
         client.deleteCipher(current.serverId)
-        return Vault(client, userKey, ciphers.filterNot { it.uuid == uuid }, folders)
+        return Vault(client, userKey, ciphers.filterNot { it.uuid == uuid }, folders, userId)
     }
 
     private fun applyDraft(cipher: Cipher, draft: Draft) {
@@ -312,7 +317,10 @@ class Vault(
             val ciphers = BitwardenClient.list(json, "ciphers").mapNotNull { c ->
                 BitwardenClient.map(c)?.let { Cipher.fromSync(it, userKey) }
             }
-            return Vault(client, userKey, ciphers, folders)
+            val userId = BitwardenClient.map(json["profile"])
+                ?.let { BitwardenClient.string(it, "id") }
+                .orEmpty()
+            return Vault(client, userKey, ciphers, folders, userId)
         }
     }
 }
