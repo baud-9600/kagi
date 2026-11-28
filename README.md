@@ -7,10 +7,6 @@ phone, and shows each login's two-step code. It also fills sign-ins in other
 apps and generates passwords. Built for the Mudita Kompakt; it installs on any
 Android 12 device.
 
-| | | |
-|---|---|---|
-| ![The codes, each pressed to copy](screenshots/1-codes.png) | ![One sign-in](screenshots/2-entry.png) | ![A new password](screenshots/3-generator.png) |
-
 ## Provenance
 
 Fork of [wanderwildwood/aikotoba](https://github.com/wanderwildwood/aikotoba)
