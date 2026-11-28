@@ -1,5 +1,7 @@
 # 鍵 kagi — Keys
 
+[![build](https://github.com/baud-9600/aikotoba/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/aikotoba/actions/workflows/build.yml)
+
 Sign-ins and their two-step codes, kept in a Bitwarden or Vaultwarden account. Sign in with the
 server's address, the account's email and its master password; the app brings the vault down
 encrypted, decrypts it on the phone, and writes changes back to the server. Built for the
