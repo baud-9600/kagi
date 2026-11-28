@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The launcher label and the name everywhere the app is spoken of. -->
-    <string name="app_name">Passwords</string>
-    <string name="share_label">Add to Passwords</string>
+    <string name="app_name">Keys</string>
+    <string name="share_label">Add to Keys</string>
 
     <!-- Screen-reader labels for the bar's icons. -->
     <string name="cd_back">Back</string>
@@ -101,7 +101,7 @@
     <string name="add_codes_title">Add codes</string>
     <string name="add_code_camera">Scan the QR code</string>
     <string name="add_code_camera_settings">Open app settings</string>
-    <string name="add_code_camera_settings_note">The camera is switched off for Passwords. Allow it under Permissions, then come back.</string>
+    <string name="add_code_camera_settings_note">The camera is switched off for Keys. Allow it under Permissions, then come back.</string>
     <string name="add_code_camera_note">Hold the phone over the code. It is read as soon as it is in view.</string>
     <string name="add_code_picture">Read a QR code in a picture</string>
     <string name="add_code_picture_note">A screenshot, or a photo already on the phone.</string>
@@ -118,7 +118,7 @@
     <string name="scan_hint">Hold the code in the square. It is read by itself; there is nothing to press.</string>
     <string name="scan_starting">Starting the camera…</string>
     <string name="scan_not_two_step">That code isn\'t a two-step code.</string>
-    <string name="scan_no_permission">Scanning needs the camera. Choose a picture instead, or allow the camera for Passwords in the phone\'s Settings, under Apps.</string>
+    <string name="scan_no_permission">Scanning needs the camera. Choose a picture instead, or allow the camera for Keys in the phone\'s Settings, under Apps.</string>
     <string name="scan_unavailable">The camera could not be opened. Choose a picture of the code instead.</string>
     <string name="type_issuer">Site or service</string>
     <string name="type_account">Account</string>
@@ -191,17 +191,17 @@
     <string name="settings_other_apps">Other apps</string>
     <string name="settings_fill">Fill sign-ins in other apps</string>
     <string name="settings_fill_on">On.</string>
-    <string name="settings_fill_off">Off. Press to choose Passwords as the phone\'s autofill service.</string>
+    <string name="settings_fill_off">Off. Press to choose Keys as the phone\'s autofill service.</string>
     <string name="settings_remember">Remember the app a sign-in was picked for</string>
     <string name="settings_remember_note">Adds the app\'s name to the entry\'s addresses, so it is offered there first next time.</string>
     <string name="settings_duraspeed">If fill stops appearing</string>
-    <string name="settings_duraspeed_note">DuraSpeed may have stopped Passwords in the background. Press, choose Open, and switch Passwords on in its list.</string>
+    <string name="settings_duraspeed_note">DuraSpeed may have stopped Keys in the background. Press, choose Open, and switch Keys on in its list.</string>
     <string name="settings_bring_in">Bring in codes</string>
     <string name="settings_bring_in_note">From kAuth, Aegis, Google Authenticator, or otpauth:// links.</string>
 
     <!-- Filling in another app. -->
-    <string name="fill_unlock">Unlock Passwords</string>
-    <string name="fill_search">Search Passwords</string>
+    <string name="fill_unlock">Unlock Keys</string>
+    <string name="fill_search">Search Keys</string>
     <string name="fill_title">Fill %1$s</string>
     <string name="fill_remember">Remember for %1$s</string>
     <string name="fill_none">Nothing matches.</string>
@@ -237,7 +237,7 @@
     <string name="no_app_for_that">There is no app on this phone for that.</string>
 
     <!-- About. -->
-    <string name="about_title">Passwords %1$s</string>
+    <string name="about_title">Keys %1$s</string>
     <string name="about_what">A Bitwarden or Vaultwarden account, kept in step with the server you chose.</string>
     <string name="about_feed_the_llamas">Feed the llamas</string>
     <string name="about_close">Close</string>
@@ -245,13 +245,13 @@
     <string name="licences_title">Licences</string>
     <string name="licences_source_head">Source code</string>
     <string name="licences_no_text">%s needs no licence text here.</string>
-    <string name="licences_licence">Passwords is free software: GPL-3.0-only, copyright wander wildwood. It also contains code from kAuth, under the same licence. What it is built on keeps its own licences, each on its own page.</string>
+    <string name="licences_licence">Keys is free software: GPL-3.0-only, copyright wander wildwood. It also contains code from kAuth, under the same licence. What it is built on keeps its own licences, each on its own page.</string>
     <string name="licences_back">Back</string>
     <string name="about_no_browser_address">No browser is installed. The address is %1$s.</string>
     <string name="about_privacy_head">Privacy</string>
-    <string name="about_privacy">Passwords talks only to the Bitwarden or Vaultwarden server you name, over HTTPS, and only to sign in and to read and write your vault. Your passwords are encrypted on this phone with your master password before they are sent; the server never sees them. The camera is used only to read a code you point it at, and nothing of the picture is kept. The full statement is PRIVACY.md in the source.</string>
+    <string name="about_privacy">Keys talks only to the Bitwarden or Vaultwarden server you name, over HTTPS, and only to sign in and to read and write your vault. Your passwords are encrypted on this phone with your master password before they are sent; the server never sees them. The camera is used only to read a code you point it at, and nothing of the picture is kept. The full statement is PRIVACY.md in the source.</string>
     <string name="about_terms_head">Terms</string>
-    <string name="about_terms">Passwords is provided as it is, without any warranty of any kind, as the GNU General Public License says, and you use it at your own risk. The vault lives on your server: keep a backup there, and remember the master password, because nobody can recover it for you.</string>
+    <string name="about_terms">Keys is provided as it is, without any warranty of any kind, as the GNU General Public License says, and you use it at your own risk. The vault lives on your server: keep a backup there, and remember the master password, because nobody can recover it for you.</string>
     <string name="licences_full_head">Full texts</string>
     <string name="licences_full_gpl">GNU General Public License v3 (full text)</string>
     <string name="licences_full_apache">Apache License 2.0 (full text)</string>

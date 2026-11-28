@@ -10,8 +10,8 @@
     -->
 
     <!-- Die App -->
-    <string name="app_name">Passwords</string>
-    <string name="share_label">Zu Passwords hinzufügen</string>
+    <string name="app_name">Schlüssel</string>
+    <string name="share_label">Zu Schlüssel hinzufügen</string>
 
     <!-- Von Screenreadern vorgelesen -->
     <string name="cd_back">Zurück</string>
@@ -106,7 +106,7 @@
     <string name="add_codes_title">Codes hinzufügen</string>
     <string name="add_code_camera">QR-Code scannen</string>
     <string name="add_code_camera_settings">App-Einstellungen öffnen</string>
-    <string name="add_code_camera_settings_note">Die Kamera ist für Passwords ausgeschaltet. Erlaube sie unter Berechtigungen und komm dann zurück.</string>
+    <string name="add_code_camera_settings_note">Die Kamera ist für Schlüssel ausgeschaltet. Erlaube sie unter Berechtigungen und komm dann zurück.</string>
     <string name="add_code_camera_note">Halte das Telefon über den Code. Er wird gelesen, sobald er im Bild ist.</string>
     <string name="add_code_picture">QR-Code in einem Bild lesen</string>
     <string name="add_code_picture_note">Ein Screenshot oder ein Foto, das schon auf dem Telefon liegt.</string>
@@ -123,7 +123,7 @@
     <string name="scan_hint">Halte den Code in das Quadrat. Er wird von selbst gelesen; du musst nichts drücken.</string>
     <string name="scan_starting">Kamera wird gestartet…</string>
     <string name="scan_not_two_step">Dieser Code ist kein Zwei-Schritt-Code.</string>
-    <string name="scan_no_permission">Zum Scannen braucht die App die Kamera. Wähle stattdessen ein Bild oder erlaube Passwords die Kamera in den Einstellungen des Telefons unter Apps.</string>
+    <string name="scan_no_permission">Zum Scannen braucht die App die Kamera. Wähle stattdessen ein Bild oder erlaube Schlüssel die Kamera in den Einstellungen des Telefons unter Apps.</string>
     <string name="scan_unavailable">Die Kamera ließ sich nicht öffnen. Wähle stattdessen ein Bild des Codes.</string>
     <string name="type_issuer">Seite oder Dienst</string>
     <string name="type_account">Konto</string>
@@ -196,17 +196,17 @@
     <string name="settings_other_apps">Andere Apps</string>
     <string name="settings_fill">Anmeldungen in anderen Apps ausfüllen</string>
     <string name="settings_fill_on">An.</string>
-    <string name="settings_fill_off">Aus. Tippe, um Passwords als Autofill-Dienst des Telefons zu wählen.</string>
+    <string name="settings_fill_off">Aus. Tippe, um Schlüssel als Autofill-Dienst des Telefons zu wählen.</string>
     <string name="settings_remember">Die App merken, für die eine Anmeldung gewählt wurde</string>
     <string name="settings_remember_note">Fügt den Namen der App zu den Adressen des Eintrags hinzu, sodass er dort beim nächsten Mal zuerst angeboten wird.</string>
     <string name="settings_duraspeed">Wenn das Ausfüllen nicht mehr erscheint</string>
-    <string name="settings_duraspeed_note">DuraSpeed hat Passwords vielleicht im Hintergrund gestoppt. Tippe, wähle Öffnen und schalte Passwords in seiner Liste ein.</string>
+    <string name="settings_duraspeed_note">DuraSpeed hat Schlüssel vielleicht im Hintergrund gestoppt. Tippe, wähle Öffnen und schalte Schlüssel in seiner Liste ein.</string>
     <string name="settings_bring_in">Codes hereinholen</string>
     <string name="settings_bring_in_note">Aus kAuth, Aegis, Google Authenticator oder otpauth://-Links.</string>
 
     <!-- In einer anderen App ausfüllen -->
-    <string name="fill_unlock">Passwords entsperren</string>
-    <string name="fill_search">Passwords durchsuchen</string>
+    <string name="fill_unlock">Schlüssel entsperren</string>
+    <string name="fill_search">Schlüssel durchsuchen</string>
     <string name="fill_title">%1$s ausfüllen</string>
     <string name="fill_remember">Für %1$s merken</string>
     <string name="fill_none">Nichts passt.</string>
@@ -242,7 +242,7 @@
     <string name="no_app_for_that">Dafür gibt es auf diesem Telefon keine App.</string>
 
     <!-- Über -->
-    <string name="about_title">Passwords %1$s</string>
+    <string name="about_title">Schlüssel %1$s</string>
     <string name="about_what">Ein Bitwarden- oder Vaultwarden-Konto, das mit dem gewählten Server Schritt hält.</string>
     <string name="about_feed_the_llamas">Die Lamas füttern</string>
     <string name="about_close">Schließen</string>
@@ -250,13 +250,13 @@
     <string name="licences_title">Lizenzen</string>
     <string name="licences_source_head">Quelltext</string>
     <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
-    <string name="licences_licence">Passwords ist freie Software: GPL-3.0-only, Copyright wander wildwood. Es enthält außerdem Code von kAuth unter derselben Lizenz. Was darunter liegt, behält seine eigenen Lizenzen, jede auf ihrer eigenen Seite.</string>
+    <string name="licences_licence">Schlüssel ist freie Software: GPL-3.0-only, Copyright wander wildwood. Es enthält außerdem Code von kAuth unter derselben Lizenz. Was darunter liegt, behält seine eigenen Lizenzen, jede auf ihrer eigenen Seite.</string>
     <string name="licences_back">Zurück</string>
     <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse lautet %1$s.</string>
     <string name="about_privacy_head">Datenschutz</string>
-    <string name="about_privacy">Passwords spricht nur mit dem Bitwarden- oder Vaultwarden-Server, den du nennst, über HTTPS, und nur um dich anzumelden und deinen Tresor zu lesen und zu schreiben. Deine Passwörter werden auf diesem Telefon mit deinem Master-Passwort verschlüsselt, bevor sie gesendet werden; der Server sieht sie nie. Die Kamera wird nur benutzt, um einen Code zu lesen, auf den du sie richtest, und nichts vom Bild wird behalten. Die vollständige Erklärung steht in PRIVACY.md im Quelltext.</string>
+    <string name="about_privacy">Schlüssel spricht nur mit dem Bitwarden- oder Vaultwarden-Server, den du nennst, über HTTPS, und nur um dich anzumelden und deinen Tresor zu lesen und zu schreiben. Deine Passwörter werden auf diesem Telefon mit deinem Master-Passwort verschlüsselt, bevor sie gesendet werden; der Server sieht sie nie. Die Kamera wird nur benutzt, um einen Code zu lesen, auf den du sie richtest, und nichts vom Bild wird behalten. Die vollständige Erklärung steht in PRIVACY.md im Quelltext.</string>
     <string name="about_terms_head">Bedingungen</string>
-    <string name="about_terms">Passwords wird so bereitgestellt, wie es ist, ohne jegliche Gewährleistung, wie es die GNU General Public License sagt, und du benutzt es auf eigenes Risiko. Der Tresor liegt auf deinem Server: Halte dort ein Backup, und merke dir das Master-Passwort, denn niemand kann es für dich wiederherstellen.</string>
+    <string name="about_terms">Schlüssel wird so bereitgestellt, wie es ist, ohne jegliche Gewährleistung, wie es die GNU General Public License sagt, und du benutzt es auf eigenes Risiko. Der Tresor liegt auf deinem Server: Halte dort ein Backup, und merke dir das Master-Passwort, denn niemand kann es für dich wiederherstellen.</string>
     <string name="licences_full_head">Vollständige Texte</string>
     <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
     <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>

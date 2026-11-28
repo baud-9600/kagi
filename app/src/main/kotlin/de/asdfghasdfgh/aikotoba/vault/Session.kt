@@ -135,5 +135,5 @@ object Session {
         return Fingerprint.Secret(current.server, current.email, current.password)
     }
 
-    const val GENERATOR = "Passwords"
+    const val GENERATOR = "Keys"
 }

@@ -91,23 +91,23 @@ jobs:
 
       # Two copies of the same APK go up. The versioned name is what people end up
       # with in their downloads folder; the unversioned one exists so that
-      #   .../releases/latest/download/aikotoba.apk
+      #   .../releases/latest/download/kagi.apk
       # keeps working after the next release, which a versioned link does not.
       - name: Rename APK and generate checksum
         run: |
-          apk_name="aikotoba-${GITHUB_REF_NAME}.apk"
+          apk_name="kagi-${GITHUB_REF_NAME}.apk"
           apk_path=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
           cp "$apk_path" "$apk_name"
           sha256sum "$apk_name" > "${apk_name}.sha256"
-          cp "$apk_path" aikotoba.apk
-          sha256sum aikotoba.apk > aikotoba.apk.sha256
+          cp "$apk_path" kagi.apk
+          sha256sum kagi.apk > kagi.apk.sha256
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            aikotoba-*.apk
-            aikotoba-*.apk.sha256
-            aikotoba.apk
-            aikotoba.apk.sha256
+            kagi-*.apk
+            kagi-*.apk.sha256
+            kagi.apk
+            kagi.apk.sha256
           generate_release_notes: true

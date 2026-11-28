@@ -16,7 +16,7 @@ import java.net.URLEncoder
 class BitwardenClient(
     val server: String,
     private val deviceId: String,
-    private val deviceName: String = "aikotoba",
+    private val deviceName: String = "kagi",
 ) {
 
     class Failure(val status: Int, val body: String, message: String) : Exception(message)
@@ -133,7 +133,7 @@ class BitwardenClient(
             readTimeout = 30_000
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "aikotoba/0.2")
+            setRequestProperty("User-Agent", "kagi/0.2")
             if (bearer != null) setRequestProperty("Authorization", "Bearer $bearer")
             if (body != null) {
                 doOutput = true

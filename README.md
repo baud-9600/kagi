@@ -1,4 +1,4 @@
-# 合言葉 aikotoba — Passwords
+# 鍵 kagi — Keys
 
 Sign-ins and their two-step codes, kept in a Bitwarden or Vaultwarden account. Sign in with the
 server's address, the account's email and its master password; the app brings the vault down
@@ -6,12 +6,11 @@ encrypted, decrypts it on the phone, and writes changes back to the server. Buil
 [Mudita Kompakt](https://mudita.com/products/kompakt/), and it will install on any Android 12
 device.
 
-*Aikotoba* is 合言葉 — a watchword, the word that lets you through.
+*Kagi* is 鍵 — a key. This is the Bitwarden/Vaultwarden fork of [aikotoba](https://github.com/wanderwildwood/aikotoba), which keeps a KeePass file; this one keeps a Bitwarden or Vaultwarden account.
 
-| | |
-|---|---|
-| ![The codes, each pressed to copy](screenshots/1-codes.png) | ![One sign-in](screenshots/2-entry.png) |
-| ![A new password, its strength said plainly](screenshots/3-generator.png) | ![About: privacy, terms and licences](screenshots/4-about.png) |
+| | | |
+|---|---|---|
+| ![The codes, each pressed to copy](screenshots/1-codes.png) | ![One sign-in](screenshots/2-entry.png) | ![A new password, its strength said plainly](screenshots/3-generator.png) |
 
 ## What it does
 
@@ -92,13 +91,13 @@ key store and nothing else.
 
 DuraSpeed, the Kompakt's background manager, can stop apps it is not told to leave alone, and a
 stopped app's fill service is not started for other apps. If the fill list stops appearing,
-open **Settings → If fill stops appearing**, press *Open*, and switch Passwords on in DuraSpeed's
+open **Settings → If fill stops appearing**, press *Open*, and switch Keys on in DuraSpeed's
 list.
 
 ## Moving from kAuth
 
 1. In kAuth, make an encrypted backup. It is locked with kAuth's master password.
-2. In Passwords, sign in, then **Settings → Bring in codes → From another authenticator**, and
+2. In Keys, sign in, then **Settings → Bring in codes → From another authenticator**, and
    choose the backup. kAuth's master password opens it here once; it is not kept.
 3. Tick the codes to bring in and press *Add*. Each becomes an entry with its code.
 4. Check one or two codes against the sites, then delete the kAuth backup file if it is no
@@ -115,22 +114,27 @@ A release build needs a keystore at `signing/signing.keystore` with a matching
 `signing/signing.properties`. There is no fallback key in this repository: without one, a
 release build comes out unsigned rather than wrongly signed.
 
-The local debug build installs as `de.asdfghasdfgh.aikotoba`. A debug build also permits plain HTTP, so a
-Vaultwarden on the local network can be tried before it has a certificate; release builds require
-HTTPS.
+The app keeps the package id `de.asdfghasdfgh.aikotoba` from the first fork build, so this
+release installs over the earlier one; the display name is Keys. The local debug build installs
+under the same id. A debug build also permits plain HTTP, so a Vaultwarden on the local network
+can be tried before it has a certificate; release builds require HTTPS.
 
 ## Getting it, and keeping it
 
-Download <https://github.com/baud-9600/aikotoba/releases/latest/download/aikotoba.apk> and
+Download <https://github.com/baud-9600/kagi/releases/latest/download/kagi.apk> and
 sideload it. That address always points at the newest release, and every release publishes a
 `.sha256` beside the APK if you would rather check than trust.
 
 For updates without doing this by hand, add this repository to
 [Obtainium](https://github.com/ImranR98/Obtainium):
 
-    https://github.com/baud-9600/aikotoba
+    https://github.com/baud-9600/kagi
 
 ## Whose work is inside
+
+This is [kagi](https://github.com/baud-9600/kagi), built on wander wildwood's
+[aikotoba](https://github.com/wanderwildwood/aikotoba). The KeePass vault is replaced by the
+Bitwarden/Vaultwarden client described here; the original app's licence and notices are kept.
 
 - The Bitwarden vault format and API are [Bitwarden](https://bitwarden.com)'s, and
   [Vaultwarden](https://github.com/dani-garcia/vaultwarden) is their compatible self-hosted

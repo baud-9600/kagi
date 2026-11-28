@@ -1,6 +1,6 @@
 # Privacy
 
-Passwords talks only to the Bitwarden or Vaultwarden server you name, over HTTPS, and only to
+Keys talks only to the Bitwarden or Vaultwarden server you name, over HTTPS, and only to
 sign in and to read and write your vault.
 
 That is the whole policy. The rest of this page is the evidence for it, because a privacy
@@ -59,10 +59,10 @@ one you gave it.
 
 ## Other apps
 
-- **Autofill.** When you choose Passwords as the phone's autofill service, other apps ask it for
+- **Autofill.** When you choose Keys as the phone's autofill service, other apps ask it for
   sign-ins. It answers only with entries that name that app or that web site, or with the entry
   you pick yourself, and never keeps what you type in those apps.
-- **Shared to it.** Links and pictures shared to Passwords are read for two-step codes and not
+- **Shared to it.** Links and pictures shared to Keys are read for two-step codes and not
   kept.
 - **The clipboard.** What you copy is marked sensitive and cleared after thirty seconds.
 
