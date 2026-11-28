@@ -82,6 +82,9 @@ server. Account creation, master password changes and self-signed certificates
 are not supported. Debug builds permit plain HTTP; release builds require
 HTTPS.
 
+Kagi has its own version line: `v0.2.0` follows the app's `versionName`, while the
+upstream aikotoba tags (`v0.1.0` to `v0.1.33`) are neither pushed here nor used.
+
 ## Licence
 
 GPL-3.0-only. See [LICENSE](LICENSE). Upstream authorship is wander wildwood's
