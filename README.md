@@ -24,7 +24,7 @@ are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
 | Device | Mudita Kompakt, Android 12 |
 | Android | `minSdk 31`, `targetSdk 31`, `compileSdk 36` |
 | Build | Gradle 8.14.3, JDK 17; the release workflow uses JDK 21 |
-| Package | `de.asdfghasdfgh.aikotoba` |
+| Package | `de.asdfghasdfgh.kagi` |
 | Version | `0.2.0`, `versionCode 20000` |
 
 ## What the fork changes
@@ -32,7 +32,7 @@ are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
 | Change | Commit | Effect |
 |---|---|---|
 | Vault source | `d6e11dd`, `7315f03`, `19b29b6` | Reads and writes a Bitwarden/Vaultwarden account instead of a KeePass file; key derivation and EncString encryption are checked against Bitwarden's SDK vectors. |
-| Package and publishing | `0ac5d98`, `8a79cd7`, `515f912`, `609c49b`, `c4cd93f`, `744249a` | Installs as `de.asdfghasdfgh.aikotoba`; a pushed `v*` tag builds, signs and publishes the APK and its `.sha256`. |
+| Package and publishing | `0ac5d98`, `8a79cd7`, `515f912`, `609c49b`, `c4cd93f`, `744249a` | Installs as `de.asdfghasdfgh.kagi`; a pushed `v*` tag builds, signs and publishes the APK and its `.sha256`. |
 | Version | `4977827` | `0.2.0`, `versionCode 20000`. |
 | Home and deletes | `997f1da` | The add button joins the top bar; a delete goes to the server's trash. |
 | German | `4998da2` | Complete translation in `values-de/strings.xml`. |
@@ -78,9 +78,9 @@ the release workflow publish `kagi.apk` and `kagi.apk.sha256`.
 The Bitwarden crypto and model have unit tests. Only logins are edited; cards,
 identities, secure notes, attachments, passkeys and organisation collections
 are left alone. There is no background sync and no two-step login to the
-server. Account creation, master password changes and self-signed certificates
-are not supported. Debug builds permit plain HTTP; release builds require
-HTTPS.
+server; the emailed code Bitwarden sends for a new device is handled. Account
+creation, master password changes and self-signed certificates are not
+supported. Debug builds permit plain HTTP; release builds require HTTPS.
 
 Kagi has its own version line: `v0.2.0` follows the app's `versionName`, while the
 upstream aikotoba tags (`v0.1.0` to `v0.1.33`) are neither pushed here nor used.

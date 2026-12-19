@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "aikotoba"
+rootProject.name = "kagi"
 include(":app")

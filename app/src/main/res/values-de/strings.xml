@@ -40,6 +40,15 @@
     <string name="login_twofactor">Für dieses Konto ist die Zwei-Schritt-Anmeldung aktiv; diese App kann sie noch nicht beantworten.</string>
     <string name="login_unreachable">Der Server war nicht erreichbar: %1$s</string>
     <string name="login_failed">Das Konto ließ sich nicht öffnen: %1$s</string>
+    <string name="login_new_device">Bitwarden hat einen Bestätigungscode an deine E-Mail-Adresse geschickt. Gib ihn ein, um die Anmeldung abzuschließen.</string>
+    <string name="login_new_device_fingerprint">Bitwarden hat einen Bestätigungscode an deine E-Mail-Adresse geschickt. Gib dein Master-Passwort ein, melde dich an und gib dann den Code ein.</string>
+    <string name="login_code">Bestätigungscode</string>
+    <string name="login_verify">Bestätigen</string>
+    <string name="login_code_wrong">Dieser Bestätigungscode wurde nicht akzeptiert.</string>
+    <string name="login_resend">Neuen Code senden</string>
+    <string name="login_code_sent">Ein neuer Code wurde gesendet.</string>
+    <string name="login_resend_failed">Code konnte nicht gesendet werden: %1$s</string>
+    <string name="login_code_cancel">Zurück zum Passwort</string>
     <string name="syncing">Wird abgeglichen…</string>
     <string name="synced">Abgeglichen.</string>
     <string name="sync_failed">Abgleich fehlgeschlagen: %1$s</string>

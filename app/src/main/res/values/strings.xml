@@ -33,6 +33,15 @@
     <string name="login_twofactor">This account has two-step login on, which this app cannot answer yet.</string>
     <string name="login_unreachable">The server could not be reached: %1$s</string>
     <string name="login_failed">The account did not open: %1$s</string>
+    <string name="login_new_device">Bitwarden sent a verification code to your email. Enter it to finish signing in.</string>
+    <string name="login_new_device_fingerprint">Bitwarden sent a verification code to your email. Type your master password and sign in, then enter the code.</string>
+    <string name="login_code">Verification code</string>
+    <string name="login_verify">Verify</string>
+    <string name="login_code_wrong">That verification code was not accepted.</string>
+    <string name="login_resend">Send a new code</string>
+    <string name="login_code_sent">A new code was sent.</string>
+    <string name="login_resend_failed">Could not send a code: %1$s</string>
+    <string name="login_code_cancel">Back to the password</string>
     <string name="syncing">Syncing…</string>
     <string name="synced">Synced.</string>
     <string name="sync_failed">Could not sync: %1$s</string>

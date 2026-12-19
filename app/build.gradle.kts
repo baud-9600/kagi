@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "de.asdfghasdfgh.aikotoba"
+    namespace = "de.asdfghasdfgh.kagi"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.asdfghasdfgh.aikotoba"
+        applicationId = "de.asdfghasdfgh.kagi"
         // The Kompakt runs Android 12 (API 31); nothing here needs anything newer.
         minSdk = 31
         targetSdk = 31

@@ -35,7 +35,7 @@
     </queries>
 
     <application
-        android:name=".AikotobaApp"
+        android:name=".KagiApp"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/no_backup"
