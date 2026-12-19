@@ -25,7 +25,7 @@ are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
 | Android | `minSdk 31`, `targetSdk 31`, `compileSdk 36` |
 | Build | Gradle 8.14.3, JDK 17; the release workflow uses JDK 21 |
 | Package | `de.asdfghasdfgh.kagi` |
-| Version | `0.2.0`, `versionCode 20000` |
+| Version | `0.3.0`, `versionCode 30000` |
 
 ## What the fork changes
 
@@ -33,7 +33,8 @@ are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
 |---|---|---|
 | Vault source | `d6e11dd`, `7315f03`, `19b29b6` | Reads and writes a Bitwarden/Vaultwarden account instead of a KeePass file; key derivation and EncString encryption are checked against Bitwarden's SDK vectors. |
 | Package and publishing | `0ac5d98`, `8a79cd7`, `515f912`, `609c49b`, `c4cd93f`, `744249a` | Installs as `de.asdfghasdfgh.kagi`; a pushed `v*` tag builds, signs and publishes the APK and its `.sha256`. |
-| Version | `4977827` | `0.2.0`, `versionCode 20000`. |
+| Version | `4977827`, this tree | `0.2.0`, `versionCode 20000`; `0.3.0`, `versionCode 30000` in this tree. |
+| Cloud sign-in | `67f3107` | Uses the `mobile` OAuth client and Bitwarden client headers; handles the emailed new-device code and resend. |
 | Home and deletes | `997f1da` | The add button joins the top bar; a delete goes to the server's trash. |
 | German | `4998da2` | Complete translation in `values-de/strings.xml`. |
 | Cipher writes | `86f1bdf` | Sends `encryptedFor` with every write. |
@@ -49,7 +50,10 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 # -> Success
 
 ./gradlew testDebugUnitTest
-# -> BitwardenCryptoTest and BitwardenModelTest pass
+# -> BitwardenClientTest, BitwardenCryptoTest and BitwardenModelTest pass
+
+./gradlew :app:assembleRelease
+# -> app/build/outputs/apk/release/app-release.apk
 ```
 
 A release build needs `signing/signing.keystore` and
@@ -70,8 +74,12 @@ install; there is no fallback key.
 
 The only published release is `v0.1.0`:
 <https://github.com/baud-9600/kagi/releases/tag/v0.1.0>. Its assets still carry
-the old name, `aikotoba.apk`. The tree is `0.2.0`; pushing a `v0.2.0` tag makes
-the release workflow publish `kagi.apk` and `kagi.apk.sha256`.
+the old name, `aikotoba.apk`. The tree is `0.3.0`; pushing a `v0.3.0` tag makes
+the release workflow publish `kagi.apk` and `kagi.apk.sha256`. From `0.3.0`
+the package is `de.asdfghasdfgh.kagi`, so it installs alongside an older
+`de.asdfghasdfgh.aikotoba` install instead of updating it.
+
+Report problems at <https://github.com/baud-9600/kagi/issues>.
 
 ## Status
 
@@ -82,7 +90,7 @@ server; the emailed code Bitwarden sends for a new device is handled. Account
 creation, master password changes and self-signed certificates are not
 supported. Debug builds permit plain HTTP; release builds require HTTPS.
 
-Kagi has its own version line: `v0.2.0` follows the app's `versionName`, while the
+Kagi has its own version line: `v0.3.0` follows the app's `versionName`, while the
 upstream aikotoba tags (`v0.1.0` to `v0.1.33`) are neither pushed here nor used.
 
 ## Licence

@@ -140,7 +140,7 @@ class BitwardenClient(
             readTimeout = 30_000
             instanceFollowRedirects = true
             setRequestProperty("Accept", "application/json")
-            setRequestProperty("User-Agent", "kagi/0.2")
+            setRequestProperty("User-Agent", "kagi/0.3")
             // Bitwarden Cloud rejects identity calls without the client identity headers.
             setRequestProperty("Bitwarden-Client-Name", CLIENT_NAME)
             setRequestProperty("Bitwarden-Client-Version", CLIENT_VERSION)
