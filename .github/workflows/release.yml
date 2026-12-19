@@ -1,8 +1,9 @@
 name: Release
 
 # Pushing a v* tag builds the release APK and attaches it to a GitHub Release.
-# Pushing to a branch alone does NOT produce a release — tag explicitly, e.g.:
-#   git tag v0.2.0 && git push origin v0.2.0
+# On mk, tag.yml creates the tag and dispatches this workflow when versionName
+# changes. A manual tag still works, e.g.:
+#   git tag -a v0.3.0 -m "kagi 0.3.0" && git push origin v0.3.0
 on:
   push:
     tags:

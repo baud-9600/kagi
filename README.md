@@ -72,11 +72,12 @@ install; there is no fallback key.
 
 ## Getting it
 
-Releases are listed at <https://github.com/baud-9600/kagi/releases>. Pushing a
-`v*` tag builds, signs and publishes `kagi-v<tag>.apk`, its `.sha256`,
-`kagi.apk` and `kagi.apk.sha256`. The current release is `v0.3.0` with package
-`de.asdfghasdfgh.kagi`; it installs alongside an older
-`de.asdfghasdfgh.aikotoba` install instead of updating it.
+Releases are listed at <https://github.com/baud-9600/kagi/releases>. A push to
+`mk` that changes `versionName` creates the matching `v<version>` tag and
+starts the release workflow, which builds, signs and publishes
+`kagi-v<tag>.apk`, its `.sha256`, `kagi.apk` and `kagi.apk.sha256`. The current
+release is `v0.3.0` with package `de.asdfghasdfgh.kagi`; it installs alongside
+an older `de.asdfghasdfgh.aikotoba` install instead of updating it.
 
 Report problems at <https://github.com/baud-9600/kagi/issues>.
 

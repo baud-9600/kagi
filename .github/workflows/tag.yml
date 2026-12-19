@@ -1,0 +1,47 @@
+name: tag
+
+# A version bump pushed to mk creates the matching v* tag and starts the
+# release workflow. A tag pushed with GITHUB_TOKEN does not trigger other
+# workflows, so the release is dispatched explicitly after the tag goes up.
+on:
+  push:
+    branches:
+      - mk
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag the current version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -m1 'versionName = ' app/build.gradle.kts | cut -d'"' -f2)
+          if [ -z "$version" ]; then
+            echo "::error::versionName not found in app/build.gradle.kts"
+            exit 1
+          fi
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag already exists; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "kagi $version"
+          git push origin "refs/tags/$tag"
+          gh workflow run release.yml --ref "$tag"
