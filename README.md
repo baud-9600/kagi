@@ -1,6 +1,6 @@
 # Bitwarden sign-ins and codes for the Mudita Kompakt
 
-[![build](https://github.com/baud-9600/kagi/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/kagi/actions/workflows/build.yml)
+[![build](https://github.com/baud-9600/kagi/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/kagi/actions/workflows/build.yml) [![Open Weights Endorsed](https://kongeskog.github.io/boycott-claude/badges/open-weights-endorsed.svg)](https://kongeskog.github.io/boycott-claude/) [![Built Without Claude](https://kongeskog.github.io/boycott-claude/badges/no-claude.svg)](https://kongeskog.github.io/boycott-claude/)
 
 Signs in to a Bitwarden or Vaultwarden account, decrypts the vault on the
 phone, and shows each login's two-step code. It also fills sign-ins in other
