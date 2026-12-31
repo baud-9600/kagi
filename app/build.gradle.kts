@@ -11,14 +11,14 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "de.asdfghasdfgh.kagi"
+        applicationId = "de.asdfghasdfgh.keys"
         // The Kompakt runs Android 12 (API 31); nothing here needs anything newer.
         minSdk = 31
         targetSdk = 31
         // versionCode packs the release tag: major * 10_000_000 + minor * 10_000 + patch.
         // v0.3.0 -> 30000.
-        versionCode = 30_000
-        versionName = "0.3.0"
+        versionCode = 30_001
+        versionName = "0.3.1"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the

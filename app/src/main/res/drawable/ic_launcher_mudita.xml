@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keys (kagi): launcher icon in the Mudita Kompakt stock style (81 grid, rounded-square
+<!-- Keys: launcher icon in the Mudita Kompakt stock style (81 grid, rounded-square
      frame, glyph stroke 2.5, black on transparent). A key, as the app's name says; the
      filled Vaultwarden gear did not sit right beside the line glyphs of the other apps. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

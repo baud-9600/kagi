@@ -10,7 +10,7 @@ Android 12 device.
 ## Provenance
 
 Fork of [wanderwildwood/aikotoba](https://github.com/wanderwildwood/aikotoba)
-at upstream commit `f023b82`, published as `kagi` from
+at upstream commit `f023b82`, published as Keys from
 [baud-9600/kagi](https://github.com/baud-9600/kagi). The fork replaces the
 KeePass file with a Bitwarden/Vaultwarden client; the KeePass reader is not in
 this tree. The fork is **not merged upstream**. Commits outside the table below
@@ -24,21 +24,21 @@ are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
 | Device | Mudita Kompakt, Android 12 |
 | Android | `minSdk 31`, `targetSdk 31`, `compileSdk 36` |
 | Build | Gradle 8.14.3, JDK 17; the release workflow uses JDK 21 |
-| Package | `de.asdfghasdfgh.kagi` |
-| Version | `0.3.0`, `versionCode 30000` |
+| Package | `de.asdfghasdfgh.keys` |
+| Version | `0.3.1`, `versionCode 30001` |
 
 ## What the fork changes
 
 | Change | Commit | Effect |
 |---|---|---|
 | Vault source | `d6e11dd`, `7315f03`, `19b29b6` | Reads and writes a Bitwarden/Vaultwarden account instead of a KeePass file; key derivation and EncString encryption are checked against Bitwarden's SDK vectors. |
-| Package and publishing | `0ac5d98`, `8a79cd7`, `515f912`, `609c49b`, `c4cd93f`, `744249a` | Installs as `de.asdfghasdfgh.kagi`; a pushed `v*` tag builds, signs and publishes the APK and its `.sha256`. |
-| Version | `4977827`, this tree | `0.2.0`, `versionCode 20000`; `0.3.0`, `versionCode 30000` in this tree. |
+| Package and publishing | `0ac5d98`, `8a79cd7`, `515f912`, `609c49b`, `c4cd93f`, `744249a` | Installs as `de.asdfghasdfgh.keys`; a pushed `v*` tag builds, signs and publishes the APK and its `.sha256`. |
+| Version | `4977827`, this tree | `0.2.0`, `versionCode 20000`; `0.3.1`, `versionCode 30001` in this tree. |
 | Cloud sign-in | `67f3107` | Uses the `mobile` OAuth client and Bitwarden client headers; handles the emailed new-device code and resend. |
 | Home and deletes | `997f1da` | The add button joins the top bar; a delete goes to the server's trash. |
 | German | `4998da2` | Complete translation in `values-de/strings.xml`. |
 | Cipher writes | `86f1bdf` | Sends `encryptedFor` with every write. |
-| Name and icon | `9fefb5f` | Display name Keys, a gear icon, and `kagi` naming throughout. |
+| Name and icon | `9fefb5f` | Display name Keys and a gear icon. |
 
 ## Build and run
 
@@ -75,9 +75,9 @@ install; there is no fallback key.
 Releases are listed at <https://github.com/baud-9600/kagi/releases>. A push to
 `mk` that changes `versionName` creates the matching `v<version>` tag and
 starts the release workflow, which builds, signs and publishes
-`kagi-v<tag>.apk`, its `.sha256`, `kagi.apk` and `kagi.apk.sha256`. The current
-release is `v0.3.0` with package `de.asdfghasdfgh.kagi`; it installs alongside
-an older `de.asdfghasdfgh.aikotoba` install instead of updating it.
+`keys-v<tag>.apk`, its `.sha256`, `keys.apk` and `keys.apk.sha256`. The current
+release is `v0.3.1` with package `de.asdfghasdfgh.keys`; it installs alongside
+an older install instead of updating it.
 
 Report problems at <https://github.com/baud-9600/kagi/issues>.
 
@@ -90,10 +90,10 @@ server; the emailed code Bitwarden sends for a new device is handled. Account
 creation, master password changes and self-signed certificates are not
 supported. Debug builds permit plain HTTP; release builds require HTTPS.
 
-Kagi has its own version line: `v0.3.0` follows the app's `versionName`, while the
-upstream aikotoba tags (`v0.1.0` to `v0.1.33`) are neither pushed here nor used.
+Keys has its own version line: `v0.3.1` follows the app's `versionName`, while the
+upstream tags (`v0.1.0` to `v0.1.33`) are neither pushed here nor used.
 
 ## Licence
 
-GPL-3.0-only. See [LICENSE](LICENSE). Upstream authorship is wander wildwood's
-aikotoba; the fork keeps the original notices.
+GPL-3.0-only. See [LICENSE](LICENSE). Upstream authorship is wander wildwood's;
+the fork keeps the original notices.
