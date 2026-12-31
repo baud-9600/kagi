@@ -60,12 +60,13 @@ jobs:
       - name: Build release APK
         run: ./gradlew :app:assembleRelease
 
+      # Signing key rotated (2026-12-31); the expected digest below is the new key.
       # An app signed with the wrong key cannot be taken back once people have
       # installed it, so this asserts positively that the APK carries the one key
       # all of these apps are published under.
       - name: Verify the signing certificate
         env:
-          EXPECTED: 311b5cbb24e690121d1d2df664cb879e7a88b74ffee5be87c897c04a59aa6665
+          EXPECTED: b3d2470f787c9272c5db92e9a0308be8d66b17bdc8dd8d9870e6cd704faeb09f
         run: |
           apk=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
