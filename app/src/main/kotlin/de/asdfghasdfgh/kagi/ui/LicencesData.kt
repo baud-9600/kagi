@@ -5,7 +5,7 @@ import androidx.compose.ui.res.stringResource
 import de.asdfghasdfgh.kagi.R
 
 /** The address of the app's own source code. */
-const val SOURCE_URL = "https://github.com/baud-9600/kagi"
+const val SOURCE_URL = "https://github.com/baud-9600/keys"
 
 /** What the APK carries that is not this app's own code, and the licence each project declares. */
 val LICENCE_COMPONENTS: List<LicenceComponent> = listOf(
