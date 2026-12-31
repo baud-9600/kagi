@@ -1,6 +1,6 @@
 # Bitwarden sign-ins and codes for the Mudita Kompakt
 
-[![build](https://github.com/baud-9600/kagi/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/kagi/actions/workflows/build.yml) [![Open Weights Endorsed](https://kongeskog.github.io/boycott-claude/badges/open-weights-endorsed.svg)](https://kongeskog.github.io/boycott-claude/) [![Built Without Claude](https://kongeskog.github.io/boycott-claude/badges/no-claude.svg)](https://kongeskog.github.io/boycott-claude/)
+[![build](https://github.com/baud-9600/keys/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/keys/actions/workflows/build.yml) [![Open Weights Endorsed](https://kongeskog.github.io/boycott-claude/badges/open-weights-endorsed.svg)](https://kongeskog.github.io/boycott-claude/) [![Built Without Claude](https://kongeskog.github.io/boycott-claude/badges/no-claude.svg)](https://kongeskog.github.io/boycott-claude/)
 
 Signs in to a Bitwarden or Vaultwarden account, decrypts the vault on the
 phone, and shows each login's two-step code. It also fills sign-ins in other
@@ -11,7 +11,7 @@ Android 12 device.
 
 Fork of [wanderwildwood/aikotoba](https://github.com/wanderwildwood/aikotoba)
 at upstream commit `f023b82`, published as Keys from
-[baud-9600/kagi](https://github.com/baud-9600/kagi). The fork replaces the
+[baud-9600/keys](https://github.com/baud-9600/keys). The fork replaces the
 KeePass file with a Bitwarden/Vaultwarden client; the KeePass reader is not in
 this tree. The fork is **not merged upstream**. Commits outside the table below
 are upstream's, apart from the build workflow (`7c73fc4`) and the badge change
@@ -72,14 +72,14 @@ install; there is no fallback key.
 
 ## Getting it
 
-Releases are listed at <https://github.com/baud-9600/kagi/releases>. A push to
+Releases are listed at <https://github.com/baud-9600/keys/releases>. A push to
 `mk` that changes `versionName` creates the matching `v<version>` tag and
 starts the release workflow, which builds, signs and publishes
 `keys-v<tag>.apk`, its `.sha256`, `keys.apk` and `keys.apk.sha256`. The current
 release is `v0.3.1` with package `de.asdfghasdfgh.keys`; it installs alongside
 an older install instead of updating it.
 
-Report problems at <https://github.com/baud-9600/kagi/issues>.
+Report problems at <https://github.com/baud-9600/keys/issues>.
 
 ## Status
 
