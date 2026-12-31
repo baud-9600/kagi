@@ -3,7 +3,7 @@ name: Release
 # Pushing a v* tag builds the release APK and attaches it to a GitHub Release.
 # On mk, tag.yml creates the tag and dispatches this workflow when versionName
 # changes. A manual tag still works, e.g.:
-#   git tag -a v0.3.0 -m "kagi 0.3.0" && git push origin v0.3.0
+#   git tag -a v0.3.0 -m "Keys 0.3.0" && git push origin v0.3.0
 on:
   push:
     tags:
@@ -92,23 +92,23 @@ jobs:
 
       # Two copies of the same APK go up. The versioned name is what people end up
       # with in their downloads folder; the unversioned one exists so that
-      #   .../releases/latest/download/kagi.apk
+      #   .../releases/latest/download/keys.apk
       # keeps working after the next release, which a versioned link does not.
       - name: Rename APK and generate checksum
         run: |
-          apk_name="kagi-${GITHUB_REF_NAME}.apk"
+          apk_name="keys-${GITHUB_REF_NAME}.apk"
           apk_path=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -1)
           cp "$apk_path" "$apk_name"
           sha256sum "$apk_name" > "${apk_name}.sha256"
-          cp "$apk_path" kagi.apk
-          sha256sum kagi.apk > kagi.apk.sha256
+          cp "$apk_path" keys.apk
+          sha256sum keys.apk > keys.apk.sha256
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            kagi-*.apk
-            kagi-*.apk.sha256
-            kagi.apk
-            kagi.apk.sha256
+            keys-*.apk
+            keys-*.apk.sha256
+            keys.apk
+            keys.apk.sha256
           generate_release_notes: true
